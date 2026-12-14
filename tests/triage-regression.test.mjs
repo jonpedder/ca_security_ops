@@ -93,11 +93,11 @@ test('app uses global rather than statewide monitoring terminology', () => {
   assert.doesNotMatch(html, /Statewide|statewide/);
 });
 
-test('clicks inside incident triage or popup controls do not clear the selected incident', () => {
+test('triage, popup, and resize interactions do not clear the selected incident', () => {
   assert.match(
     html,
-    /!e\.target\.closest\('\.card,\.right,\.esri-popup,\.esri-popup__button'\)/,
-    'the document click-away handler must exclude the triage panel, popup, and popup close controls'
+    /!e\.target\.closest\('\.card,\.right,\.resize-grip,\.esri-popup,\.esri-popup__button'\)/,
+    'the document click-away handler must exclude triage, popup, and resize controls'
   );
 });
 
