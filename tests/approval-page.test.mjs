@@ -141,6 +141,13 @@ test('approval requires and records a transparent incident impact assessment', (
   assert.match(approval, /Impact score:/);
 });
 
+test('Mission Insights uses distinct impact language while preserving scoring values', () => {
+  for(const phrase of ['Mission asset relevance','People potentially affected','Operational footprint','Mission continuity implications','Incident direction','Evidence strength'])assert.match(approval,new RegExp(phrase));
+  for(const v of ['value="25"','value="20"','value="10"','value="5"'])assert.match(approval,new RegExp(v));
+  assert.doesNotMatch(approval,/Critical-asset exposure|Population or personnel exposure|Trend and expected evolution|Confidence and corroboration/);
+  assert.match(approval,/Mission Insights factors: priority baseline/);
+});
+
 test('approval page ends cleanly without rendered script remnants', () => {
   assert.match(approval, /<\/script>\s*<\/body>\s*<\/html>\s*$/);
   assert.equal((approval.match(/<\/html>/g)||[]).length,1);
