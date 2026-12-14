@@ -215,6 +215,10 @@ test('watch officers receive incident-type matched organization SOP links', () =
   assert.match(html, /6a4eb371169f40409bf0f10a3553274c/);
   assert.match(html, /898e0a48c73f4911b9500ceb9e5943fb/);
   assert.match(html, /Applicable Standard Operating Procedures/);
+  assert.match(html, /async function openSopPdf\(itemId,target,fallback\)/);
+  assert.match(html, /sharing\/rest\/content\/items\/.*\/data/);
+  assert.match(html, /data-sop-item/);
+  assert.match(html, /wireSopLinks\(el\)/);
 });
 
 test('operations-map triage pane provides a single-incident PDF report', () => {
