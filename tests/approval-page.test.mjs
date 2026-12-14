@@ -126,10 +126,19 @@ test('approval page provides incident and active-triage PDF reports', () => {
 });
 
 
+test('incident type matching exposes authenticated SOP links in approval', () => {
+  assert.match(approval, /SOP_CATALOG=\[/);
+  assert.match(approval, /function matchedSopsForDetail\(detail\)/);
+  assert.match(approval, /Applicable SOP guidance/);
+  assert.match(approval, /View the complete SOP index/);
+  assert.match(approval, /27888a85b08d40a3ade87ae32781f89d/);
+});
+
 test('incident PDF is a decision brief with impact, demographics, and workflow accountability', () => {
   assert.match(approval, /Mission Insights Decision Brief/);
   assert.match(approval, /Mission Insights Impact Assessment/);
   assert.match(approval, /ArcGIS Demographics and Business Analyst Context/);
+  assert.match(approval, /Applicable Standard Operating Procedures/);
   assert.match(approval, /Triage Workflow and Accountability/);
   assert.match(approval, /DEMOGRAPHICS_JSON:/);
   assert.match(approval, /function latestDemographics\(detail\)/);

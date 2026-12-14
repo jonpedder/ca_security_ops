@@ -197,6 +197,16 @@ test('operations map loads its layers and styling from the saved Web Map item', 
   assert.doesNotMatch(html, /new Map\(\{basemap:/);
 });
 
+test('watch officers receive incident-type matched organization SOP links', () => {
+  assert.match(html, /SOP_CATALOG=\[/);
+  assert.match(html, /function matchedSops\(d\)/);
+  assert.match(html, /Matched SOP guidance/);
+  assert.match(html, /View the complete SOP index/);
+  assert.match(html, /6a4eb371169f40409bf0f10a3553274c/);
+  assert.match(html, /898e0a48c73f4911b9500ceb9e5943fb/);
+  assert.match(html, /Applicable Standard Operating Procedures/);
+});
+
 test('operations-map triage pane provides a single-incident PDF report', () => {
   assert.match(html, /id="triagePdfBtn"/);
   assert.match(html, /function exportIncidentTriagePdf/);
