@@ -125,6 +125,21 @@ test('approval page provides incident and active-triage PDF reports', () => {
 });
 
 
+test('approval requires and records a transparent incident impact assessment', () => {
+  assert.match(approval, /Incident impact assessment/);
+  assert.match(approval, /id="impactAssets"/);
+  assert.match(approval, /id="impactPopulation"/);
+  assert.match(approval, /id="impactGeography"/);
+  assert.match(approval, /id="impactDisruption"/);
+  assert.match(approval, /id="impactTrend"/);
+  assert.match(approval, /id="impactConfidence"/);
+  assert.match(approval, /function impactAssessment\(\)/);
+  assert.match(approval, /score>=75\?'Critical':score>=50\?'High':score>=25\?'Moderate':'Low'/);
+  assert.match(approval, /Complete every impact-scoring factor before recording a decision/);
+  assert.match(approval, /'IMPACT_JSON:'\+JSON\.stringify/);
+  assert.match(approval, /Impact score:/);
+});
+
 test('approval decision includes Alert in Teams Channel with a No default', () => {
   assert.match(approval, /Alert in Teams Channel<select id="alertstatus"/);
   assert.match(approval, /<option value="No" selected>No<\/option><option value="Yes">Yes<\/option>/);

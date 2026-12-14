@@ -26,6 +26,21 @@ test('dashboard panes expose persistent vertical and horizontal resize grips', (
   assert.match(approvalHtml, /function setupApprovalResizer\(\)/);
 });
 
+test('OAuth launches from canonical HTTPS URLs instead of an unsupported custom protocol', () => {
+  assert.match(html, /CANONICAL_APP_URL='https:\/\/jonpedder\.github\.io\/ca_security_ops\/index\.html'/);
+  assert.match(approvalHtml, /CANONICAL_APP_URL='https:\/\/jonpedder\.github\.io\/ca_security_ops\/approval\.html'/);
+  assert.match(html, /!\['http:','https:'\]\.includes\(location\.protocol\)/);
+  assert.match(approvalHtml, /!\['http:','https:'\]\.includes\(location\.protocol\)/);
+});
+
+test('version 2 interface keeps filters compact and map popups operator-controlled', () => {
+  assert.match(html, /id="filterSummary">None active/);
+  assert.match(html, /filterCount=state\.severity\.length\+state\.category\.length\+state\.source\.length/);
+  assert.match(html, /id="popupBtn">Map popup/);
+  assert.match(html, /function openIncidentPopup\(d\)/);
+  assert.doesNotMatch(html, /if\(zoom\)await zoomTo\(d\);const r=await layer\.queryFeatures/);
+});
+
 test('ArcGIS platform attribution is prominent and obsolete disclaimer is removed', () => {
   assert.match(html, /class="powered-by">Powered by ArcGIS Velocity and Workflow Manager<\/p>/);
   assert.match(approvalHtml, /class="powered-by">Powered by ArcGIS Velocity and Workflow Manager<\/p>/);
@@ -58,7 +73,7 @@ test('incident list uses the configured default time filter', () => {
 });
 
 test('multi-select filters can collapse to preserve incident list space', () => {
-  assert.match(html, /<details class="filter-details" id="advancedFilters"><summary>Severity, category, and source filters<\/summary>/);
+  assert.match(html, /<details class="filter-details" id="advancedFilters"><summary><span>Severity, category, and source filters<\/span><strong id="filterSummary">None active<\/strong><\/summary>/);
   assert.match(html, /<select id="severityFilter"[^>]+multiple/);
   assert.match(html, /<select id="categoryFilter"[^>]+multiple/);
   assert.doesNotMatch(html, /<details class="filter-details" id="advancedFilters" open>/);
