@@ -165,7 +165,7 @@ test('incident PDF is a decision brief with impact, demographics, and workflow a
   assert.match(approval, /decision-brief\.pdf/);
 });
 
-test('approval requires and records a transparent incident impact assessment', () => {
+test('approval optionally records a transparent demo impact assessment', () => {
   assert.match(approval, /Incident impact assessment/);
   assert.match(approval, /id="impactAssets"/);
   assert.match(approval, /id="impactPopulation"/);
@@ -175,7 +175,9 @@ test('approval requires and records a transparent incident impact assessment', (
   assert.match(approval, /id="impactConfidence"/);
   assert.match(approval, /function impactAssessment\(\)/);
   assert.match(approval, /score>=75\?'Critical':score>=50\?'High':score>=25\?'Moderate':'Low'/);
-  assert.match(approval, /Complete every impact-scoring factor before recording a decision/);
+  assert.match(approval, /Optional demo inputs left blank contribute 0 points/);
+  assert.doesNotMatch(approval, /if\(!assessment\.complete\)/);
+  assert.doesNotMatch(approval, /id="impactAssets" class="control" required/);
   assert.match(approval, /'IMPACT_JSON:'\+JSON\.stringify/);
   assert.match(approval, /Impact score:/);
 });

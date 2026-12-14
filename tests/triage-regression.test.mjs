@@ -151,10 +151,12 @@ test('only the manual saveTriage path can create a workflow job', () => {
   assert.match(html, /async function saveTriage\(d\)/);
 });
 
-test('triage requires, persists, and restores the Mission Insights impact assessment', () => {
+test('triage optionally persists and restores the Mission Insights demo impact assessment', () => {
   assert.match(html, /id="triageImpact"/);
   for(const id of ['triageImpactAssets','triageImpactPopulation','triageImpactGeography','triageImpactDisruption','triageImpactTrend','triageImpactConfidence'])assert.match(html,new RegExp('id="'+id+'"'));
-  assert.match(html, /if\(!impact\.complete\)\{msg\('Complete every Mission Insights impact factor/);
+  assert.doesNotMatch(html, /if\(!impact\.complete\)/);
+  assert.match(html, /Impact factors are optional in this demonstration/);
+  assert.doesNotMatch(html, /id="triageImpactAssets" required/);
   assert.match(html, /comment:'IMPACT_JSON:'\+JSON\.stringify\(impact\)/);
   assert.match(html, /async function loadTriageImpact\(d,t\)/);
   assert.match(html, /state\.impacts\.set\(d\.id,impact\)/);
