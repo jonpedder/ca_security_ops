@@ -116,7 +116,7 @@ test('approval page provides incident and active-triage PDF reports', () => {
   assert.match(approval, /function exportIncidentPdf/);
   assert.match(approval, /function exportAllTriagePdf/);
   assert.match(approval, /!j\.closed&&!\['Completed','Closed','Resolved'\]\.includes\(j\.jobStatus\)/);
-  assert.match(approval, /Triage and Approval History/);
+  assert.match(approval, /Triage Workflow and Accountability/);
   assert.match(approval, /const severityLine=\(label,value\)=>/);
   assert.match(approval, /const color=severityColor\(value\)/);
   assert.match(approval, /p\.severityLine\('Priority',j\.priority\|\|'Unknown'\)/);
@@ -125,6 +125,16 @@ test('approval page provides incident and active-triage PDF reports', () => {
   assert.match(approval, /drawPdfBrand\(doc,logo\)/);
 });
 
+
+test('incident PDF is a decision brief with impact, demographics, and workflow accountability', () => {
+  assert.match(approval, /Mission Insights Decision Brief/);
+  assert.match(approval, /Mission Insights Impact Assessment/);
+  assert.match(approval, /ArcGIS Demographics and Business Analyst Context/);
+  assert.match(approval, /Triage Workflow and Accountability/);
+  assert.match(approval, /DEMOGRAPHICS_JSON:/);
+  assert.match(approval, /function latestDemographics\(detail\)/);
+  assert.match(approval, /decision-brief\.pdf/);
+});
 
 test('approval requires and records a transparent incident impact assessment', () => {
   assert.match(approval, /Incident impact assessment/);
@@ -145,7 +155,7 @@ test('Mission Insights uses distinct impact language while preserving scoring va
   for(const phrase of ['Mission asset relevance','People potentially affected','Operational footprint','Mission continuity implications','Incident direction','Evidence strength'])assert.match(approval,new RegExp(phrase));
   for(const v of ['value="25"','value="20"','value="10"','value="5"'])assert.match(approval,new RegExp(v));
   assert.doesNotMatch(approval,/Critical-asset exposure|Population or personnel exposure|Trend and expected evolution|Confidence and corroboration/);
-  assert.match(approval,/Mission Insights factors: priority baseline/);
+  assert.match(approval,/Priority baseline:/);
 });
 
 test('approval page ends cleanly without rendered script remnants', () => {

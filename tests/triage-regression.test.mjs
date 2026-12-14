@@ -208,12 +208,21 @@ test('operations-map triage pane provides a single-incident PDF report', () => {
   assert.match(html, /function drawPdfBrand\(doc,logo\)/);
   assert.match(html, /drawPdfBrand\(doc,logo\)/);
   assert.match(html, /src="\.\/vendor\/jspdf\.umd\.min\.js"/);
+  assert.match(html, /Mission Insights Decision Brief/);
+  assert.match(html, /Mission Insights Impact Assessment/);
+  assert.match(html, /ArcGIS Demographics and Business Analyst Context/);
+  assert.match(html, /Triage Workflow and Accountability/);
+  assert.match(html, /impact:latestJson\('IMPACT_JSON:'\)/);
+  assert.match(html, /demographics:latestJson\('DEMOGRAPHICS_JSON:'\)/);
+  assert.match(html, /decision-brief\.pdf/);
 });
 
 test('audit trail converts structured comments to human-readable entries', () => {
   assert.match(html, /text\.startsWith\('AUDIT_JSON:'\)/);
   assert.match(html, /text\.startsWith\('INCIDENT_JSON:'\)/);
   assert.match(html, /eventType:'Incident Registered'/);
+  assert.match(html, /text\.startsWith\('DEMOGRAPHICS_JSON:'\)/);
+  assert.match(html, /eventType:'Demographics Recorded'/);
   assert.match(html, /incidentAuditSummary\(p\)/);
   assert.doesNotMatch(
     html,
