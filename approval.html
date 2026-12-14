@@ -68,7 +68,3 @@ function setupApprovalResizer(){const main=document.querySelector('.main'),grip=
 </script>
 </body>
 </html>
-nderList();if(state.selected&&state.details.has(state.selected))renderApproval(state.details.get(state.selected))}subscribeSettings(next=>{appSettings=next;applyApprovalSettings()});applyApprovalSettings();$('signIn').onclick=()=>authenticate(true);$('signOut').onclick=async()=>{await IdentityManager.destroyCredentials();location.reload()};$('allPdf').onclick=exportAllTriagePdf;$('refresh').onclick=()=>loadJobs();$('search').oninput=renderList;$('watchArea').oninput=renderList;$('location').oninput=renderList;$('dateRange').onchange=renderList;$('specificDate').onchange=renderList;$('persona').onchange=renderList;$('status').onchange=renderList;$('clearFilters').onclick=()=>{$('search').value='';$('watchArea').value='';$('location').value='';$('dateRange').value='';$('specificDate').value='';$('persona').value='all';$('status').value='';renderList()};authenticate(false);
-</script>
-</body>
-</html>

@@ -141,6 +141,11 @@ test('approval requires and records a transparent incident impact assessment', (
   assert.match(approval, /Impact score:/);
 });
 
+test('approval page ends cleanly without rendered script remnants', () => {
+  assert.match(approval, /<\/script>\s*<\/body>\s*<\/html>\s*$/);
+  assert.equal((approval.match(/<\/html>/g)||[]).length,1);
+});
+
 test('impact assessment provides manageable ArcGIS demographics and Business Analyst infographics', () => {
   assert.match(approval, /ArcGIS Demographics &amp; Business Analyst infographics/);
   assert.match(approval, /<option value="emergency" selected>Emergency Information<\/option>/);
