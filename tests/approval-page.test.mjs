@@ -148,6 +148,14 @@ test('incident type matching exposes authenticated SOP links in approval', () =>
 
 test('incident PDF is a decision brief with impact, demographics, and workflow accountability', () => {
   assert.match(approval, /Mission Insights Decision Brief/);
+  assert.match(approval, /async function incidentMapGraphic\(job,location\)/);
+  assert.match(approval, /World_Dark_Gray_Base\/MapServer/);
+  assert.match(approval, /World_Dark_Gray_Reference\/MapServer/);
+  assert.match(approval, /size:width\+'\,'\+height,dpi:'144'/);
+  assert.match(approval, /p\.section\('Incident map'\)/);
+  assert.match(approval, /p\.section\('Approval workspace decision'\)/);
+  assert.match(approval, /p\.section\('Audit workflow and accountability'\)/);
+  assert.match(approval, /function normalizedAlertId\(value\)/);
   assert.match(approval, /Mission Insights Impact Assessment/);
   assert.match(approval, /ArcGIS Demographics and Business Analyst Context/);
   assert.match(approval, /Applicable Standard Operating Procedures/);
