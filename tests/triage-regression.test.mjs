@@ -179,6 +179,16 @@ test('map popup exposes the standard dock and undock control', () => {
   assert.match(html, /popup:\{dockEnabled:false,dockOptions:\{position:'bottom-right',buttonEnabled:true\}\}/);
 });
 
+test('map popup uses application branding and creates an emailable incident report', () => {
+  assert.match(html, /watch-popup__brand-name/);
+  assert.match(html, /appSettings\.branding\.appName/);
+  assert.match(html, /Download emailable incident report/);
+  assert.match(html, /async function downloadPopupIncidentReport\(d\)/);
+  assert.match(html, /async function exportPopupAlertPdf\(d\)/);
+  assert.match(html, /await exportAuditPdf\(\)/);
+  assert.match(html, /all incident, impact, demographic, SOP, and workflow information currently available/);
+});
+
 test('Home and bookmark navigation use valid ArcGIS geometries and viewpoints', () => {
   assert.match(html, /import Extent from/);
   assert.match(html, /import Viewpoint from/);
