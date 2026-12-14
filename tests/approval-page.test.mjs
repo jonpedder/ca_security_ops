@@ -141,6 +141,21 @@ test('approval requires and records a transparent incident impact assessment', (
   assert.match(approval, /Impact score:/);
 });
 
+test('impact assessment provides manageable ArcGIS demographics and Business Analyst infographics', () => {
+  assert.match(approval, /ArcGIS Demographics &amp; Business Analyst infographics/);
+  assert.match(approval, /<option value="emergency" selected>Emergency Information<\/option>/);
+  assert.match(approval, /Executive Summary/);
+  assert.match(approval, /Community Profile/);
+  assert.match(approval, /ACS Key Population &amp; Household Facts/);
+  assert.match(approval, /id="demographicRadius"/);
+  assert.match(approval, /function loadDemographics\(\)/);
+  assert.match(approval, /Geoenrichment\/enrich/);
+  assert.match(approval, /KeyUSFacts\.TOTPOP_CY/);
+  assert.match(approval, /AtRisk\.ACSHHBPOV/);
+  assert.match(approval, /https:\/\/bao\.arcgis\.com\/esriBAO\//);
+  assert.match(approval, /may consume organizational credits/);
+});
+
 test('approval decision includes Alert in Teams Channel with a No default', () => {
   assert.match(approval, /Alert in Teams Channel<select id="alertstatus"/);
   assert.match(approval, /<option value="No" selected>No<\/option><option value="Yes">Yes<\/option>/);
