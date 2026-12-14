@@ -151,6 +151,24 @@ test('only the manual saveTriage path can create a workflow job', () => {
   assert.match(html, /async function saveTriage\(d\)/);
 });
 
+test('triage requires, persists, and restores the Mission Insights impact assessment', () => {
+  assert.match(html, /id="triageImpact"/);
+  for(const id of ['triageImpactAssets','triageImpactPopulation','triageImpactGeography','triageImpactDisruption','triageImpactTrend','triageImpactConfidence'])assert.match(html,new RegExp('id="'+id+'"'));
+  assert.match(html, /if\(!impact\.complete\)\{msg\('Complete every Mission Insights impact factor/);
+  assert.match(html, /comment:'IMPACT_JSON:'\+JSON\.stringify\(impact\)/);
+  assert.match(html, /async function loadTriageImpact\(d,t\)/);
+  assert.match(html, /state\.impacts\.set\(d\.id,impact\)/);
+});
+
+test('triage audits user impact changes alongside priority, status, and notes', () => {
+  assert.match(html, /Impact Factor Changed/);
+  assert.match(html, /Impact Score Changed/);
+  assert.match(html, /Impact Assessed/);
+  assert.match(html, /Mission Insights triage reassessment/);
+  assert.match(html, /text\.startsWith\('IMPACT_JSON:'\)/);
+  assert.match(html, /eventType:'Incident Impact Recorded'/);
+});
+
 test('alert refresh never creates Workflow Manager jobs', () => {
   const loadAlerts = html.match(/async function loadAlerts\(force=false\)\{[\s\S]*?function updateCountdown/)?.[0] || '';
   assert.ok(loadAlerts, 'loadAlerts function should be present');
