@@ -100,11 +100,11 @@ test('approval claims the current step before updating the job', () => {
   assert.match(approval, /await claimCurrentSteps\(current\)/);
 });
 
-test('approval lists only jobs status-modified through incident triage', () => {
+test('demo approval lists every job created from the current triage template', () => {
   assert.match(approval, /jobTemplateId==='FkGUEznHSqWukSFzDxeC4w'/);
   assert.match(approval, /function triageStatusWasModified\(j\)/);
   assert.match(approval, /c\.audit\?\.eventType==='Status Changed'&&c\.audit\?\.field==='Status'/);
-  assert.match(approval, /if\(!triageStatusWasModified\(j\)\)return false/);
+  assert.doesNotMatch(approval, /if\(!triageStatusWasModified\(j\)\)return false/);
   assert.match(approval, /state\.details\.clear\(\);state\.queueAttempted\.clear\(\)/);
 });
 
