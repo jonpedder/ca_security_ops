@@ -133,6 +133,14 @@ test('incident type matching exposes authenticated SOP links in approval', () =>
   assert.match(approval, /View the complete SOP index/);
   assert.match(approval, /27888a85b08d40a3ade87ae32781f89d/);
   assert.match(approval, /f0a6a4b39e774a87afb82cd8e5ea0bff/);
+  assert.match(approval, /cf5db869b95f41cb8b365376bae5d3f7/);
+  assert.match(approval, /e537109dc2da422ba6137648dab113e7/);
+  assert.match(approval, /dc2f15bea6684d1c83bbc930717a6fa0/);
+  assert.match(approval, /68ca8e122d4846e6be76d47d03e4d3ae/);
+  assert.match(approval, /50478bdcd0994c01b72ff156d14b00b6/);
+  assert.match(approval, /311307db5ad54480b9aff0ff90121d1c/);
+  assert.match(approval, /9bcc04e02d5d4367b831c33d7b4af59d/);
+  assert.match(approval, /d0a95db1d5e04abcb8b3910e0b750601/);
   assert.match(approval, /async function openSopPdf\(itemId,target,fallback\)/);
   assert.match(approval, /data-sop-item/);
   assert.match(approval, /wireSopLinks\(\$\('approval'\)\)/);

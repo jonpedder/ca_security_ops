@@ -215,7 +215,14 @@ test('watch officers receive incident-type matched organization SOP links', () =
   assert.match(html, /6a4eb371169f40409bf0f10a3553274c/);
   assert.match(html, /f0a6a4b39e774a87afb82cd8e5ea0bff/);
   assert.match(html, /wildfire\|wildland fire\|brush fire/);
-  assert.match(html, /898e0a48c73f4911b9500ceb9e5943fb/);
+  assert.match(html, /cf5db869b95f41cb8b365376bae5d3f7/);
+  assert.match(html, /e537109dc2da422ba6137648dab113e7/);
+  assert.match(html, /dc2f15bea6684d1c83bbc930717a6fa0/);
+  assert.match(html, /68ca8e122d4846e6be76d47d03e4d3ae/);
+  assert.match(html, /50478bdcd0994c01b72ff156d14b00b6/);
+  assert.match(html, /311307db5ad54480b9aff0ff90121d1c/);
+  assert.match(html, /9bcc04e02d5d4367b831c33d7b4af59d/);
+  assert.match(html, /d0a95db1d5e04abcb8b3910e0b750601/);
   assert.match(html, /Applicable Standard Operating Procedures/);
   assert.match(html, /async function openSopPdf\(itemId,target,fallback\)/);
   assert.match(html, /sharing\/rest\/content\/items\/.*\/data/);
