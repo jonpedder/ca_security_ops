@@ -81,7 +81,7 @@ test('loading triaged incidents status is red only while loading', () => {
   assert.match(approval, /classList\.remove\('loading'\)/);
 });
 
-test('approval status filter defaults to Submitted on initial load', () => {
+test('approval status filter defaults to All statuses for demonstrations', () => {
   assert.match(approval, /statusInitialized:false/);
   assert.match(approval, /current=state\.statusInitialized\?sel\.value:''/);
   assert.match(approval, /<option value="">All statuses<\/option>/);
