@@ -189,6 +189,12 @@ test('approval optionally records a transparent demo impact assessment', () => {
   assert.match(approval, /id="impactDisruption"/);
   assert.match(approval, /id="impactTrend"/);
   assert.match(approval, /id="impactConfidence"/);
+  assert.match(approval, /id="impactOptionsToggle"[^>]*aria-expanded="false"[^>]*aria-controls="impactOptionsBody"/);
+  assert.match(approval, /id="impactOptionsBody" hidden/);
+  assert.match(approval, /Six optional scoring inputs/);
+  assert.match(approval, /function setImpactOptionsExpanded\(expanded\)/);
+  assert.match(approval, /expanded\?'Collapse optional inputs':'Expand optional inputs'/);
+  assert.match(approval, /setImpactOptionsExpanded\(false\)/);
   assert.match(approval, /function impactAssessment\(\)/);
   assert.match(approval, /score>=75\?'Critical':score>=50\?'High':score>=25\?'Moderate':'Low'/);
   assert.match(approval, /Optional demo inputs left blank contribute 0 points/);
