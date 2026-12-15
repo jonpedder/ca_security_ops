@@ -54,7 +54,7 @@ test('settings includes printable operator help, live screenshots, and approval 
   assert.match(settingsPage,/summary\.append\(printButton\)/);
   assert.match(settingsPage,/event\.preventDefault\(\);event\.stopPropagation\(\)/);
   assert.match(settingsPage,/downloadHelpSectionPdf\(details\.id,printButton\)/);
-  assert.match(settingsPage,/settings\.mjs\?v=help-print-1/);
+  assert.match(settingsPage,/settings\.mjs\?v=20261215-1/);
   assert.match(settingsPage,/PDF download is unavailable\. Please reload the app and try again/);
   assert.match(settingsPage,/Unable to download this help PDF:/);
   assert.doesNotMatch(settingsPage,/Open the browser print dialog/);

@@ -40,7 +40,7 @@
 </div></div></div>
 </main>
 <script type="module">
-import{BASE_DEFAULTS,ICON_UPLOAD_TYPES,MAX_ICON_UPLOAD_BYTES,loadSettings,saveSettings,applySettingsPreview,clearSettingsPreview,hasActiveSettingsPreview,validateSettings,applyTabLabels,applyBranding}from'./settings.mjs?v=help-print-1';
+import{BASE_DEFAULTS,ICON_UPLOAD_TYPES,MAX_ICON_UPLOAD_BYTES,loadSettings,saveSettings,applySettingsPreview,clearSettingsPreview,hasActiveSettingsPreview,validateSettings,applyTabLabels,applyBranding}from'./settings.mjs?v=20261215-1';
 import { createSettingsTour } from './guided-tour.mjs';
 const $=id=>document.getElementById(id),clone=v=>JSON.parse(JSON.stringify(v)),esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let current=loadSettings();
 const personaNames={all:'All personas',triage:'Triage Analyst',approver:'Approver',command:'Watch Commander'},brandingColorNames={header:'Header',background:'Page background',panel:'Panel',panelAlt:'Panel alternate',accent:'Accent and buttons',text:'Primary text',muted:'Muted text',border:'Borders'},iconKinds=Object.keys(BASE_DEFAULTS.incidentIcons),styles=['original','circle','square','diamond','triangle','cross','x','image'];
