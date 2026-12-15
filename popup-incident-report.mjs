@@ -10,7 +10,6 @@ async function focusedMap(view,geometry){
   if(!view)return null;
   const previous=view.viewpoint?.clone?.()||view.viewpoint;
   try{
-    view.closePopup?.();
     if(geometry)await view.goTo({target:geometry,scale:75000},{duration:350});
     return await captureOperationalMap(view);
   }catch(error){
