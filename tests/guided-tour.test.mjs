@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const [tour,operations,approval,settings]=await Promise.all([
+  readFile(new URL('../guided-tour.mjs',import.meta.url),'utf8'),
+  readFile(new URL('../index.html',import.meta.url),'utf8'),
+  readFile(new URL('../approval.html',import.meta.url),'utf8'),
+  readFile(new URL('../settings.html',import.meta.url),'utf8')
+]);
+test('all primary pages expose the interactive guided tour',()=>{
+  for(const page of [operations,approval,settings])assert.match(page,/id="guidedTourBtn"[^>]*>Guided Tour</);
+  assert.match(operations,/createOperationsTour/);
+  assert.match(approval,/createApprovalTour/);
+  assert.match(settings,/createSettingsTour/);
+});
+test('guided tour supports spotlight navigation, keyboard controls, and cross-page continuation',()=>{
+  assert.match(tour,/mi-tour-target/);
+  assert.match(tour,/data-tour-back/);
+  assert.match(tour,/data-tour-next/);
+  assert.match(tour,/event\.key==='Escape'/);
+  assert.match(tour,/event\.key==='ArrowRight'/);
+  assert.match(tour,/nextPage:'\.\/approval\.html'/);
+  assert.match(tour,/nextPage:'\.\/settings\.html'/);
+  assert.match(tour,/nextPage:'\.\/index\.html'/);
+});
+test('operations tour covers filters, incidents, map, ticker, graph, triage, audit, and reports',()=>{
+  for(const phrase of ['Operational Brief','Filter the incident feed','Incident list','Map and map tools','Live incident ticker','Interactive incident graph','Select an incident','Initial triage workflow','Audit and incident reports'])assert.match(tour,new RegExp(phrase));
+  assert.match(tour,/selectFirst\('\.card'\)/);
+});
+test('approval tour covers demographics, Teams, reports, and audit history',()=>{
+  for(const phrase of ['ArcGIS demographics','Post to Microsoft Teams','Decision and PDF reports','Authoritative audit history'])assert.match(tour,new RegExp(phrase));
+  assert.match(tour,/#alertstatus/);
+});
+test('settings tour covers templates, branding, operational appearance, timing, and safe save actions',()=>{
+  for(const id of ['settingsTemplates','appBrandingSettings','workflowAppearanceSettings','timingSettings','settingsActions'])assert.match(settings,new RegExp('id="'+id+'"'));
+  for(const phrase of ['Configuration templates','App branding and basemap','Operational appearance','Ticker and refresh timing','Review before saving'])assert.match(tour,new RegExp(phrase));
+});
