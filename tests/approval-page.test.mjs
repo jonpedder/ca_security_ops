@@ -212,8 +212,15 @@ test('impact assessment provides manageable ArcGIS demographics and Business Ana
   assert.match(approval, /Community Profile/);
   assert.match(approval, /ACS Key Population &amp; Household Facts/);
   assert.match(approval, /id="demographicRadius"/);
-  assert.match(approval, /<option value="zip" selected>Matched ZIP Code<\/option>/);
+  assert.match(approval, /Distance ring around incident/);
+  assert.match(approval, /<option value="1" selected>1-mile incident ring<\/option>/);
+  assert.match(approval, /<option value="25">25-mile incident ring<\/option>/);
+  assert.match(approval, /<option value="zip">Matched ZIP Code<\/option>/);
+  assert.match(approval, /areaType:'RingBuffer'/);
   assert.match(approval, /layer:'US\.ZIP5'/);
+  assert.match(approval, /function applyDemographicSnapshot\(d\)/);
+  assert.match(approval, /wireDemographics\(previousDemographics\)/);
+  assert.match(approval, /class="not-loaded">Emergency Information · 1-mile incident ring · not loaded/);
   assert.match(approval, /function loadDemographics\(\)/);
   assert.match(approval, /Geoenrichment\/enrich/);
   assert.match(approval, /KeyUSFacts\.TOTPOP_CY/);
