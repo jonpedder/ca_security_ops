@@ -16,15 +16,21 @@ test('Settings Demo & Tour launches the complete cross-page walkthrough without 
   assert.match(approval,/createApprovalTour/);
   assert.match(settings,/createSettingsTour/);
 });
-test('guided tour supports spotlight navigation, keyboard controls, and cross-page continuation',()=>{
-  assert.match(tour,/mi-tour-target/);
+test('guided tour follows the fixed-panel spotlight pattern with global cross-page progress',()=>{
+  assert.match(tour,/right:20px;bottom:20px;width:min\(440px/);
+  assert.match(tour,/outline:4px solid #fff/);
+  assert.match(tour,/Gold and white outline = current control/);
+  assert.match(tour,/Guided tour · Step/);
+  assert.match(tour,/total:30/);
   assert.match(tour,/data-tour-back/);
   assert.match(tour,/data-tour-next/);
   assert.match(tour,/event\.key==='Escape'/);
-  assert.match(tour,/event\.key==='ArrowRight'/);
+  assert.match(tour,/event\.altKey&&event\.key==='ArrowRight'/);
   assert.match(tour,/nextPage:'\.\/approval\.html'/);
   assert.match(tour,/nextPage:'\.\/settings\.html'/);
-  assert.match(tour,/nextPage:'\.\/index\.html'/);
+  assert.match(tour,/previousPage:'\.\/index\.html'/);
+  assert.match(tour,/previousPage:'\.\/approval\.html'/);
+  assert.match(tour,/title:'Walkthrough complete'/);
 });
 test('operations tour covers filters, incidents, map, ticker, graph, triage, audit, and reports',()=>{
   assert.doesNotMatch(operations,/id="briefBtn"|id="briefDialog"/);
