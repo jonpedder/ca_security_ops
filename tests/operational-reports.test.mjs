@@ -21,7 +21,7 @@ test('operational reports use current filters and high-resolution ArcGIS map cap
 });
 test('Watch Officer report includes priority register, distributions, and handoff checklist',()=>{
   for(const phrase of ['Watch Officer Report','Priority Incident Register','Operational Distribution','Handoff Checklist'])assert.match(reports,new RegExp(phrase));
-  assert.match(reports,/for\(const incident of context\.incidents\)p\.incident\(incident,true\)/);
+  assert.match(reports,/for\(const incident of context\.incidents\)p\.incident\(incident,context\.reportDefaults\.includeIncidentNarratives!==false\)/);
 });
 test('Executive summary includes risk profile, priority incidents, and leadership considerations',()=>{
   for(const phrase of ['Executive Summary Report','Executive Assessment','Risk Profile','Priority Incidents','Leadership Considerations'])assert.match(reports,new RegExp(phrase));

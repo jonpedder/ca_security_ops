@@ -126,7 +126,7 @@ test('app branding is configurable below settings templates',async()=>{
   assert.match(settingsModule,/basemap:'webmap'/);
   assert.match(operations,/function applyConfiguredBasemap\(\)/);
   assert.match(operations,/originalBasemap=map\.basemap\?\.clone\(\)/);
-  assert.match(operations,/applyConfiguredBasemap\(\);state\.tickerSpeed/);
+  assert.match(operations,/applyConfiguredBasemap\(\);[\s\S]*state\.tickerSpeed/);
   assert.match(operations,/state\.tickerSize=appSettings\.tickerSize/);
   assert.match(settingsPage,/Theme colors/);
   assert.match(settingsPage,/data-branding-color/);
@@ -159,6 +159,34 @@ test('incident time filter default is configurable below main app tab labels',()
   assert.match(settingsPage,/Main app tab labels[\s\S]*Filter defaults[\s\S]*Status colors/);
   assert.match(settingsPage,/next\.filterDefaults\.incidentTimeHours=Number\(\$\('defaultIncidentTime'\)\.value\)/);
   assert.match(operations,/hours:appSettings\.filterDefaults\.incidentTimeHours/);
+});
+
+test('triage starting values are configurable and applied only when no workflow record exists',()=>{
+  assert.match(settingsModule,/triageDefaults:\{priorityMode:'incident-severity',priority:'Medium',status:'Ready',impactExpanded:true,noteTemplate:/);
+  assert.match(settingsModule,/\['incident-severity','fixed'\]\.includes\(priorityMode\)/);
+  assert.match(settingsModule,/\['New','Ready','In Progress','Pending','On Hold'\]\.includes\(triageStatus\)/);
+  for(const id of ['triageDefaultsSettings','defaultTriagePriorityMode','defaultTriagePriority','defaultTriageStatus','defaultImpactExpanded','defaultTriageNote'])assert.match(settingsPage,new RegExp('id="'+id+'"'));
+  assert.match(settingsPage,/next\.triageDefaults=\{/);
+  assert.match(operations,/appSettings\.triageDefaults\.priorityMode==='incident-severity'/);
+  assert.match(operations,/status=t\?\.jobStatus\|\|appSettings\.triageDefaults\.status/);
+  assert.match(operations,/!t&&appSettings\.triageDefaults\.noteTemplate/);
+  assert.match(operations,/appSettings\.triageDefaults\.impactExpanded/);
+});
+
+test('report labels and content defaults are configurable',()=>{
+  assert.match(settingsModule,/reportDefaults:\{defaultReport:'watch-officer',includeMap:true,includeIncidentNarratives:true\}/);
+  for(const key of ['reports','selectReport','watchOfficerReport','executiveSummaryReport','pdf'])assert.match(settingsModule,new RegExp(key+":'"));
+  for(const id of ['reportDefaultsSettings','defaultHeaderReport','defaultReportMap','defaultReportNarratives'])assert.match(settingsPage,new RegExp('id="'+id+'"'));
+  assert.match(settingsPage,/next\.reportDefaults=\{/);
+  assert.match(operations,/getReportDefaults:\(\)=>appSettings\.reportDefaults/);
+  assert.match(operations,/appSettings\.reportDefaults\.defaultReport/);
+  assert.match(operations,/data-label-key="watchOfficerReport"/);
+  assert.match(operations,/data-label-key="executiveSummaryReport"/);
+});
+
+test('Help and How-to documents triage defaults and every operational report',()=>{
+  for(const phrase of ['Configured defaults are starting values, not decisions','Watch Officer Report','Executive Summary Report','Active Triage PDF','Report scope:','Triage defaults:','Report defaults:'])assert.match(settingsPage,new RegExp(phrase));
+  assert.match(settingsPage,/does not run a credit-consuming analysis/);
 });
 
 test('shared settings preserve immutable base defaults and versioned storage',()=>{
