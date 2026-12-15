@@ -214,7 +214,7 @@ test('watch officers receive incident-type matched organization SOP links', () =
   assert.match(html, /function matchedSops\(d\)/);
   assert.match(html, /Matched SOP guidance/);
   assert.match(html, /View the complete SOP index/);
-  assert.match(html, /6a4eb371169f40409bf0f10a3553274c/);
+  assert.match(html, /0a28b41c778e42e2bfa8481e0939c2e2/);
   assert.match(html, /f0a6a4b39e774a87afb82cd8e5ea0bff/);
   assert.match(html, /wildfire\|wildland fire\|brush fire/);
   assert.match(html, /cf5db869b95f41cb8b365376bae5d3f7/);

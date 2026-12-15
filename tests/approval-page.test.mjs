@@ -131,7 +131,7 @@ test('incident type matching exposes authenticated SOP links in approval', () =>
   assert.match(approval, /function matchedSopsForDetail\(detail\)/);
   assert.match(approval, /Applicable SOP guidance/);
   assert.match(approval, /View the complete SOP index/);
-  assert.match(approval, /27888a85b08d40a3ade87ae32781f89d/);
+  assert.match(approval, /02a57d06f2c24eb18f1b26e40884da9a/);
   assert.match(approval, /f0a6a4b39e774a87afb82cd8e5ea0bff/);
   assert.match(approval, /cf5db869b95f41cb8b365376bae5d3f7/);
   assert.match(approval, /e537109dc2da422ba6137648dab113e7/);
