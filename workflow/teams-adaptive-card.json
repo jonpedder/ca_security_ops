@@ -42,7 +42,7 @@
                   "text": "MISSION INSIGHTS",
                   "size": "Large",
                   "weight": "Bolder",
-                  "color": "Light",
+                  "color": "Warning",
                   "spacing": "None"
                 },
                 {
@@ -87,7 +87,7 @@
       "type": "Container",
       "spacing": "Medium",
       "items": [
-        { "type": "TextBlock", "text": "INCIDENT DECISION NOTIFICATION", "size": "Small", "weight": "Bolder", "color": "Accent", "spacing": "None" },
+        { "type": "TextBlock", "text": "INCIDENT DECISION NOTIFICATION", "size": "Small", "weight": "Bolder", "color": "Warning", "spacing": "None" },
         { "type": "TextBlock", "text": "@{coalesce(triggerBody()?['incidentName'], 'Watch Center Incident')}", "size": "ExtraLarge", "weight": "Bolder", "wrap": true, "spacing": "Small" },
         { "type": "TextBlock", "text": "Triaged by watch officer @{coalesce(triggerBody()?['requestedBy'], 'Unknown user')}", "size": "Medium", "weight": "Bolder", "wrap": true, "spacing": "Small" }
       ]
@@ -121,7 +121,7 @@
       "separator": true,
       "spacing": "Medium",
       "items": [
-        { "type": "TextBlock", "text": "OPERATIONAL CONTEXT", "size": "Small", "weight": "Bolder", "color": "Accent" },
+        { "type": "TextBlock", "text": "OPERATIONAL CONTEXT", "size": "Small", "weight": "Bolder", "color": "Warning" },
         {
           "type": "FactSet",
           "spacing": "Small",
@@ -141,7 +141,7 @@
       "separator": true,
       "spacing": "Medium",
       "items": [
-        { "type": "TextBlock", "text": "INCIDENT DESCRIPTION", "size": "Small", "weight": "Bolder", "color": "Accent" },
+        { "type": "TextBlock", "text": "INCIDENT DESCRIPTION", "size": "Small", "weight": "Bolder", "color": "Warning" },
         { "type": "TextBlock", "text": "@{coalesce(triggerBody()?['incidentDescription'], 'No incident description was supplied.')}", "wrap": true, "spacing": "Small" }
       ]
     },
@@ -150,7 +150,7 @@
       "separator": true,
       "spacing": "Medium",
       "items": [
-        { "type": "TextBlock", "text": "WATCH OFFICER ASSESSMENT", "size": "Small", "weight": "Bolder", "color": "Accent" },
+        { "type": "TextBlock", "text": "WATCH OFFICER ASSESSMENT", "size": "Small", "weight": "Bolder", "color": "Warning" },
         {
           "type": "FactSet",
           "facts": [
@@ -170,7 +170,7 @@
       "spacing": "Medium",
       "bleed": true,
       "items": [
-        { "type": "TextBlock", "text": "MISSION INSIGHTS · OPERATIONAL WORKFLOW RECORD", "size": "Small", "weight": "Bolder", "color": "Accent", "horizontalAlignment": "Center", "wrap": true },
+        { "type": "TextBlock", "text": "MISSION INSIGHTS · OPERATIONAL WORKFLOW RECORD", "size": "Small", "weight": "Bolder", "color": "Warning", "horizontalAlignment": "Center", "wrap": true },
         { "type": "TextBlock", "text": "Powered by ArcGIS Velocity and ArcGIS Workflow Manager", "size": "Small", "isSubtle": true, "horizontalAlignment": "Center", "wrap": true, "spacing": "Small" },
         { "type": "TextBlock", "text": "For authorized Watch Center personnel", "size": "Small", "isSubtle": true, "horizontalAlignment": "Center", "wrap": true, "spacing": "Small" }
       ]

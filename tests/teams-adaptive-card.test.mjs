@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const file=new URL('../workflow/teams-adaptive-card.json',import.meta.url);
+const source=fs.readFileSync(file,'utf8');
+const card=JSON.parse(source);
+const textBlocks=[];
+const walk=value=>{if(Array.isArray(value))return value.forEach(walk);if(!value||typeof value!=='object')return;if(value.type==='TextBlock')textBlocks.push(value);Object.values(value).forEach(walk)};
+walk(card);
+test('Teams Adaptive Card uses the Mission Insights amber warning accent for branded headings',()=>{
+  const branded=['MISSION INSIGHTS','WATCH CENTER','INCIDENT DECISION NOTIFICATION','OPERATIONAL CONTEXT','INCIDENT DESCRIPTION','WATCH OFFICER ASSESSMENT','MISSION INSIGHTS · OPERATIONAL WORKFLOW RECORD'];
+  for(const text of branded)assert.equal(textBlocks.find(block=>block.text===text)?.color,'Warning',text);
+  assert.doesNotMatch(source,/"color"\s*:\s*"Accent"/);
+});
+test('Teams card preserves semantic priority and decision colors',()=>{
+  assert.match(source,/'Attention'/);
+  assert.match(source,/'Good'/);
+  assert.match(source,/triggerBody\(\)\?\['priority'\]/);
+  assert.match(source,/triggerBody\(\)\?\['decision'\]/);
+});
