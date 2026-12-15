@@ -1,0 +1,182 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.4",
+  "msteams": { "width": "Full" },
+  "speak": "Mission Insights Watch Center notification for @{coalesce(triggerBody()?['incidentName'], 'a Watch Center incident')}. Priority is @{coalesce(triggerBody()?['priority'], 'not specified')} and the decision is @{coalesce(triggerBody()?['decision'], 'pending')}.",
+  "body": [
+    {
+      "type": "Container",
+      "bleed": true,
+      "backgroundImage": {
+        "url": "https://jonpedder.github.io/ca_security_ops_v2_preview/assets/mission-insights-card-bg.png",
+        "fillMode": "Cover",
+        "horizontalAlignment": "Center",
+        "verticalAlignment": "Center"
+      },
+      "items": [
+        {
+          "type": "ColumnSet",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "https://jonpedder.github.io/ca_security_ops_v2_preview/assets/mission-insights-shield.png",
+                  "altText": "Mission Insights shield",
+                  "size": "Medium",
+                  "horizontalAlignment": "Center"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "MISSION INSIGHTS",
+                  "size": "Large",
+                  "weight": "Bolder",
+                  "color": "Light",
+                  "spacing": "None"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "A WATCH CENTER INTEGRATION",
+                  "size": "Small",
+                  "weight": "Bolder",
+                  "color": "Warning",
+                  "spacing": "Small"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "Global Situational Awareness",
+                  "size": "Small",
+                  "color": "Light",
+                  "wrap": true,
+                  "spacing": "Small"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "WATCH CENTER",
+                  "size": "Small",
+                  "weight": "Bolder",
+                  "color": "Warning",
+                  "horizontalAlignment": "Right",
+                  "wrap": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "spacing": "Medium",
+      "items": [
+        { "type": "TextBlock", "text": "INCIDENT DECISION NOTIFICATION", "size": "Small", "weight": "Bolder", "color": "Accent", "spacing": "None" },
+        { "type": "TextBlock", "text": "@{coalesce(triggerBody()?['incidentName'], 'Watch Center Incident')}", "size": "ExtraLarge", "weight": "Bolder", "wrap": true, "spacing": "Small" },
+        { "type": "TextBlock", "text": "Triaged by watch officer @{coalesce(triggerBody()?['requestedBy'], 'Unknown user')}", "size": "Medium", "weight": "Bolder", "wrap": true, "spacing": "Small" }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "separator": true,
+      "spacing": "Medium",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            { "type": "TextBlock", "text": "CURRENT PRIORITY", "size": "Small", "weight": "Bolder", "isSubtle": true, "spacing": "None" },
+            { "type": "TextBlock", "text": "@{coalesce(triggerBody()?['priority'], 'Not specified')}", "size": "Large", "weight": "Bolder", "color": "@{if(or(equals(toLower(coalesce(triggerBody()?['priority'], '')), 'critical'), equals(toLower(coalesce(triggerBody()?['priority'], '')), 'high')), 'Attention', if(equals(toLower(coalesce(triggerBody()?['priority'], '')), 'medium'), 'Warning', 'Good'))}", "wrap": true, "spacing": "Small" }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            { "type": "TextBlock", "text": "APPROVAL DECISION", "size": "Small", "weight": "Bolder", "isSubtle": true, "spacing": "None" },
+            { "type": "TextBlock", "text": "@{coalesce(triggerBody()?['decision'], 'Pending')}", "size": "Large", "weight": "Bolder", "color": "@{if(equals(toLower(coalesce(triggerBody()?['decision'], '')), 'approved'), 'Good', if(or(equals(toLower(coalesce(triggerBody()?['decision'], '')), 'closed'), equals(toLower(coalesce(triggerBody()?['decision'], '')), 'rejected')), 'Attention', 'Warning'))}", "wrap": true, "spacing": "Small" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": true,
+      "spacing": "Medium",
+      "items": [
+        { "type": "TextBlock", "text": "OPERATIONAL CONTEXT", "size": "Small", "weight": "Bolder", "color": "Accent" },
+        {
+          "type": "FactSet",
+          "spacing": "Small",
+          "facts": [
+            { "title": "Incident type", "value": "@{coalesce(triggerBody()?['incidentType'], 'Not specified')}" },
+            { "title": "Source", "value": "@{coalesce(triggerBody()?['source'], 'Not specified')}" },
+            { "title": "Location", "value": "@{coalesce(triggerBody()?['location'], 'Not specified')}" },
+            { "title": "Watch area", "value": "@{coalesce(triggerBody()?['watchArea'], triggerBody()?['operationalArea'], 'Not specified')}" },
+            { "title": "Alert ID", "value": "@{coalesce(triggerBody()?['alertId'], 'Not available')}" },
+            { "title": "Workflow job", "value": "@{coalesce(triggerBody()?['jobId'], 'Not available')}" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "separator": true,
+      "spacing": "Medium",
+      "items": [
+        { "type": "TextBlock", "text": "INCIDENT DESCRIPTION", "size": "Small", "weight": "Bolder", "color": "Accent" },
+        { "type": "TextBlock", "text": "@{coalesce(triggerBody()?['incidentDescription'], 'No incident description was supplied.')}", "wrap": true, "spacing": "Small" }
+      ]
+    },
+    {
+      "type": "Container",
+      "separator": true,
+      "spacing": "Medium",
+      "items": [
+        { "type": "TextBlock", "text": "WATCH OFFICER ASSESSMENT", "size": "Small", "weight": "Bolder", "color": "Accent" },
+        {
+          "type": "FactSet",
+          "facts": [
+            { "title": "Decision", "value": "@{coalesce(triggerBody()?['decision'], 'Pending')}" },
+            { "title": "Priority", "value": "@{coalesce(triggerBody()?['priority'], 'Not specified')}" },
+            { "title": "Reviewed by", "value": "@{coalesce(triggerBody()?['requestedBy'], 'Unknown user')}" }
+          ]
+        },
+        { "type": "TextBlock", "text": "Analyst notes", "weight": "Bolder", "spacing": "Medium" },
+        { "type": "TextBlock", "text": "@{coalesce(triggerBody()?['decisionNote'], 'No analyst notes were supplied.')}", "wrap": true, "spacing": "Small" }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": true,
+      "spacing": "Medium",
+      "bleed": true,
+      "items": [
+        { "type": "TextBlock", "text": "MISSION INSIGHTS · OPERATIONAL WORKFLOW RECORD", "size": "Small", "weight": "Bolder", "color": "Accent", "horizontalAlignment": "Center", "wrap": true },
+        { "type": "TextBlock", "text": "Powered by ArcGIS Velocity and ArcGIS Workflow Manager", "size": "Small", "isSubtle": true, "horizontalAlignment": "Center", "wrap": true, "spacing": "Small" },
+        { "type": "TextBlock", "text": "For authorized Watch Center personnel", "size": "Small", "isSubtle": true, "horizontalAlignment": "Center", "wrap": true, "spacing": "Small" }
+      ]
+    }
+  ],
+  "actions": [
+    { "type": "Action.OpenUrl", "title": "Open in Mission Insights", "url": "@{triggerBody()?['missionInsightsUrl']}" }
+  ]
+}

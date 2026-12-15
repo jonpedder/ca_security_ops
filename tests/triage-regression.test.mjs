@@ -26,6 +26,21 @@ test('dashboard panes expose persistent vertical and horizontal resize grips', (
   assert.match(approvalHtml, /function setupApprovalResizer\(\)/);
 });
 
+test('OAuth launches from canonical HTTPS URLs instead of an unsupported custom protocol', () => {
+  assert.match(html, /CANONICAL_APP_URL='https:\/\/jonpedder\.github\.io\/ca_security_ops\/index\.html'/);
+  assert.match(approvalHtml, /CANONICAL_APP_URL='https:\/\/jonpedder\.github\.io\/ca_security_ops\/approval\.html'/);
+  assert.match(html, /!\['http:','https:'\]\.includes\(location\.protocol\)/);
+  assert.match(approvalHtml, /!\['http:','https:'\]\.includes\(location\.protocol\)/);
+});
+
+test('version 2 interface keeps filters compact and map popups operator-controlled', () => {
+  assert.match(html, /id="filterSummary">None active/);
+  assert.match(html, /filterCount=state\.severity\.length\+state\.category\.length\+state\.source\.length/);
+  assert.match(html, /id="popupBtn">Map popup/);
+  assert.match(html, /function openIncidentPopup\(d\)/);
+  assert.doesNotMatch(html, /if\(zoom\)await zoomTo\(d\);const r=await layer\.queryFeatures/);
+});
+
 test('ArcGIS platform attribution is prominent and obsolete disclaimer is removed', () => {
   assert.match(html, /class="powered-by">Powered by ArcGIS Velocity and Workflow Manager<\/p>/);
   assert.match(approvalHtml, /class="powered-by">Powered by ArcGIS Velocity and Workflow Manager<\/p>/);
@@ -44,11 +59,11 @@ test('header shows the authenticated ArcGIS username and full name', () => {
   assert.match(html, /await loadAuthenticatedUser\(\)/);
 });
 
-test('mobile header keeps authenticated identity visible without desktop controls', () => {
-  assert.match(html, /grid-template-columns:32px minmax\(90px,1fr\) 105px 62px/);
-  assert.match(html, /\.status-row\{display:contents\}/);
-  assert.match(html, /\.clocks,\.badge,\.brief-btn,\.health,\.status-row>a\{display:none\}/);
-  assert.match(html, /\.user-identity\{min-width:0;max-width:105px;text-align:right\}/);
+test('mobile header keeps authenticated identity and app navigation visible', () => {
+  assert.match(html, /\.header \.status-row\{display:flex;order:3;width:100%;margin:0;gap:6px/);
+  assert.match(html, /\.header \.status-row>a\{display:inline-flex\}/);
+  assert.match(html, /\.header \.health,\.header \.clocks,\.header \.badge\{display:none\}/);
+  assert.match(html, /\.header \.user-identity\{flex:0 0 105px\}/);
 });
 
 test('incident list uses the configured default time filter', () => {
@@ -58,7 +73,7 @@ test('incident list uses the configured default time filter', () => {
 });
 
 test('multi-select filters can collapse to preserve incident list space', () => {
-  assert.match(html, /<details class="filter-details" id="advancedFilters"><summary>Severity, category, and source filters<\/summary>/);
+  assert.match(html, /<details class="filter-details" id="advancedFilters"><summary><span>Severity, category, and source filters<\/span><strong id="filterSummary">None active<\/strong><\/summary>/);
   assert.match(html, /<select id="severityFilter"[^>]+multiple/);
   assert.match(html, /<select id="categoryFilter"[^>]+multiple/);
   assert.doesNotMatch(html, /<details class="filter-details" id="advancedFilters" open>/);
@@ -78,11 +93,11 @@ test('app uses global rather than statewide monitoring terminology', () => {
   assert.doesNotMatch(html, /Statewide|statewide/);
 });
 
-test('clicks inside incident triage or popup controls do not clear the selected incident', () => {
+test('triage, popup, and resize interactions do not clear the selected incident', () => {
   assert.match(
     html,
-    /!e\.target\.closest\('\.card,\.right,\.esri-popup,\.esri-popup__button'\)/,
-    'the document click-away handler must exclude the triage panel, popup, and popup close controls'
+    /!e\.target\.closest\('\.card,\.right,\.resize-grip,\.esri-popup,\.esri-popup__button'\)/,
+    'the document click-away handler must exclude triage, popup, and resize controls'
   );
 });
 
@@ -136,6 +151,26 @@ test('only the manual saveTriage path can create a workflow job', () => {
   assert.match(html, /async function saveTriage\(d\)/);
 });
 
+test('triage optionally persists and restores the Mission Insights demo impact assessment', () => {
+  assert.match(html, /id="triageImpact"/);
+  for(const id of ['triageImpactAssets','triageImpactPopulation','triageImpactGeography','triageImpactDisruption','triageImpactTrend','triageImpactConfidence'])assert.match(html,new RegExp('id="'+id+'"'));
+  assert.doesNotMatch(html, /if\(!impact\.complete\)/);
+  assert.match(html, /Impact factors are optional in this demonstration/);
+  assert.doesNotMatch(html, /id="triageImpactAssets" required/);
+  assert.match(html, /comment:'IMPACT_JSON:'\+JSON\.stringify\(impact\)/);
+  assert.match(html, /async function loadTriageImpact\(d,t\)/);
+  assert.match(html, /state\.impacts\.set\(d\.id,impact\)/);
+});
+
+test('triage audits user impact changes alongside priority, status, and notes', () => {
+  assert.match(html, /Impact Factor Changed/);
+  assert.match(html, /Impact Score Changed/);
+  assert.match(html, /Impact Assessed/);
+  assert.match(html, /Mission Insights triage reassessment/);
+  assert.match(html, /text\.startsWith\('IMPACT_JSON:'\)/);
+  assert.match(html, /eventType:'Incident Impact Recorded'/);
+});
+
 test('alert refresh never creates Workflow Manager jobs', () => {
   const loadAlerts = html.match(/async function loadAlerts\(force=false\)\{[\s\S]*?function updateCountdown/)?.[0] || '';
   assert.ok(loadAlerts, 'loadAlerts function should be present');
@@ -144,6 +179,16 @@ test('alert refresh never creates Workflow Manager jobs', () => {
 
 test('map popup exposes the standard dock and undock control', () => {
   assert.match(html, /popup:\{dockEnabled:false,dockOptions:\{position:'bottom-right',buttonEnabled:true\}\}/);
+});
+
+test('map popup uses application branding and creates an emailable incident report', () => {
+  assert.match(html, /watch-popup__brand-name/);
+  assert.match(html, /appSettings\.branding\.appName/);
+  assert.match(html, /Download emailable incident report/);
+  assert.match(html, /async function downloadPopupIncidentReport\(d\)/);
+  assert.match(html, /async function exportPopupAlertPdf\(d\)/);
+  assert.match(html, /await exportAuditPdf\(\)/);
+  assert.match(html, /all incident, impact, demographic, SOP, and workflow information currently available/);
 });
 
 test('Home and bookmark navigation use valid ArcGIS geometries and viewpoints', () => {
@@ -164,6 +209,31 @@ test('operations map loads its layers and styling from the saved Web Map item', 
   assert.doesNotMatch(html, /new Map\(\{basemap:/);
 });
 
+test('watch officers receive incident-type matched organization SOP links', () => {
+  assert.match(html, /SOP_CATALOG=\[/);
+  assert.match(html, /function matchedSops\(d\)/);
+  assert.match(html, /Matched SOP guidance/);
+  assert.match(html, /View the complete SOP index/);
+  assert.match(html, /0a28b41c778e42e2bfa8481e0939c2e2/);
+  assert.match(html, /f0a6a4b39e774a87afb82cd8e5ea0bff/);
+  assert.match(html, /wildfire\|wildland fire\|brush fire/);
+  assert.match(html, /cf5db869b95f41cb8b365376bae5d3f7/);
+  assert.match(html, /e537109dc2da422ba6137648dab113e7/);
+  assert.match(html, /dc2f15bea6684d1c83bbc930717a6fa0/);
+  assert.match(html, /68ca8e122d4846e6be76d47d03e4d3ae/);
+  assert.match(html, /50478bdcd0994c01b72ff156d14b00b6/);
+  assert.match(html, /311307db5ad54480b9aff0ff90121d1c/);
+  assert.match(html, /9bcc04e02d5d4367b831c33d7b4af59d/);
+  assert.match(html, /d0a95db1d5e04abcb8b3910e0b750601/);
+  assert.match(html, /Applicable Standard Operating Procedures/);
+  assert.match(html, /async function openSopPdf\(itemId,target,fallback\)/);
+  assert.match(html, /function sopItemUrl\(itemId\)\{return PORTAL\+'\/sharing\/rest\/content\/items\/'\+itemId\+'\/data'\}/);
+  assert.doesNotMatch(html, /home\/item\.html\?id='\+itemId/);
+  assert.match(html, /sharing\/rest\/content\/items\/.*\/data/);
+  assert.match(html, /data-sop-item/);
+  assert.match(html, /wireSopLinks\(el\)/);
+});
+
 test('operations-map triage pane provides a single-incident PDF report', () => {
   assert.match(html, /id="triagePdfBtn"/);
   assert.match(html, /function exportIncidentTriagePdf/);
@@ -175,12 +245,26 @@ test('operations-map triage pane provides a single-incident PDF report', () => {
   assert.match(html, /function drawPdfBrand\(doc,logo\)/);
   assert.match(html, /drawPdfBrand\(doc,logo\)/);
   assert.match(html, /src="\.\/vendor\/jspdf\.umd\.min\.js"/);
+  assert.match(html, /Mission Insights Decision Brief/);
+  assert.match(html, /Mission Insights Impact Assessment/);
+  assert.match(html, /ArcGIS Demographics and Business Analyst Context/);
+  assert.match(html, /Triage Workflow and Accountability/);
+  assert.match(html, /impact:latestJson\('IMPACT_JSON:'\)/);
+  assert.match(html, /demographics:latestJson\('DEMOGRAPHICS_JSON:'\)/);
+  assert.match(html, /decision-brief\.pdf/);
 });
 
 test('audit trail converts structured comments to human-readable entries', () => {
   assert.match(html, /text\.startsWith\('AUDIT_JSON:'\)/);
   assert.match(html, /text\.startsWith\('INCIDENT_JSON:'\)/);
   assert.match(html, /eventType:'Incident Registered'/);
+  assert.match(html, /text\.startsWith\('DEMOGRAPHICS_JSON:'\)/);
+  assert.match(html, /eventType:'Demographics Recorded'/);
+  assert.match(html, /function impactAuditSummary\(p=\{\}\)/);
+  assert.match(html, /note:impactAuditSummary\(p\)/);
+  assert.match(html, /Mission asset relevance/);
+  assert.match(html, /People potentially affected/);
+  assert.match(html, /audit-table td div\{white-space:pre-line/);
   assert.match(html, /incidentAuditSummary\(p\)/);
   assert.doesNotMatch(
     html,

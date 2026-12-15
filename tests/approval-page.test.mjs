@@ -81,9 +81,10 @@ test('loading triaged incidents status is red only while loading', () => {
   assert.match(approval, /classList\.remove\('loading'\)/);
 });
 
-test('approval status filter defaults to Submitted on initial load', () => {
+test('approval status filter defaults to All statuses for demonstrations', () => {
   assert.match(approval, /statusInitialized:false/);
-  assert.match(approval, /current=state\.statusInitialized\?sel\.value:'Submitted'/);
+  assert.match(approval, /current=state\.statusInitialized\?sel\.value:''/);
+  assert.match(approval, /<option value="">All statuses<\/option>/);
   assert.match(approval, /state\.statusInitialized=true/);
 });
 
@@ -99,12 +100,17 @@ test('approval claims the current step before updating the job', () => {
   assert.match(approval, /await claimCurrentSteps\(current\)/);
 });
 
-test('approval lists only jobs status-modified through incident triage', () => {
+test('demo approval lists every job created from the current triage template', () => {
   assert.match(approval, /jobTemplateId==='FkGUEznHSqWukSFzDxeC4w'/);
   assert.match(approval, /function triageStatusWasModified\(j\)/);
   assert.match(approval, /c\.audit\?\.eventType==='Status Changed'&&c\.audit\?\.field==='Status'/);
-  assert.match(approval, /if\(!triageStatusWasModified\(j\)\)return false/);
+  assert.doesNotMatch(approval, /if\(!triageStatusWasModified\(j\)\)return false/);
   assert.match(approval, /state\.details\.clear\(\);state\.queueAttempted\.clear\(\)/);
+});
+
+test('operations reports retain the full incident description', () => {
+  assert.match(operations, /description:d\.description\|\|''/);
+  assert.match(operations, /line\(a\.incident\.description\|\|'No incident description provided\.'\)/);
 });
 
 test('approval page provides incident and active-triage PDF reports', () => {
@@ -115,7 +121,7 @@ test('approval page provides incident and active-triage PDF reports', () => {
   assert.match(approval, /function exportIncidentPdf/);
   assert.match(approval, /function exportAllTriagePdf/);
   assert.match(approval, /!j\.closed&&!\['Completed','Closed','Resolved'\]\.includes\(j\.jobStatus\)/);
-  assert.match(approval, /Triage and Approval History/);
+  assert.match(approval, /Triage Workflow and Accountability/);
   assert.match(approval, /const severityLine=\(label,value\)=>/);
   assert.match(approval, /const color=severityColor\(value\)/);
   assert.match(approval, /p\.severityLine\('Priority',j\.priority\|\|'Unknown'\)/);
@@ -125,10 +131,119 @@ test('approval page provides incident and active-triage PDF reports', () => {
 });
 
 
+test('incident type matching exposes authenticated SOP links in approval', () => {
+  assert.match(approval, /SOP_CATALOG=\[/);
+  assert.match(approval, /function matchedSopsForDetail\(detail\)/);
+  assert.match(approval, /Applicable SOP guidance/);
+  assert.match(approval, /View the complete SOP index/);
+  assert.match(approval, /02a57d06f2c24eb18f1b26e40884da9a/);
+  assert.match(approval, /f0a6a4b39e774a87afb82cd8e5ea0bff/);
+  assert.match(approval, /cf5db869b95f41cb8b365376bae5d3f7/);
+  assert.match(approval, /e537109dc2da422ba6137648dab113e7/);
+  assert.match(approval, /dc2f15bea6684d1c83bbc930717a6fa0/);
+  assert.match(approval, /68ca8e122d4846e6be76d47d03e4d3ae/);
+  assert.match(approval, /50478bdcd0994c01b72ff156d14b00b6/);
+  assert.match(approval, /311307db5ad54480b9aff0ff90121d1c/);
+  assert.match(approval, /9bcc04e02d5d4367b831c33d7b4af59d/);
+  assert.match(approval, /d0a95db1d5e04abcb8b3910e0b750601/);
+  assert.match(approval, /async function openSopPdf\(itemId,target,fallback\)/);
+  assert.match(approval, /function sopItemUrl\(itemId\)\{return PORTAL\+'\/sharing\/rest\/content\/items\/'\+itemId\+'\/data'\}/);
+  assert.doesNotMatch(approval, /home\/item\.html\?id='\+itemId/);
+  assert.match(approval, /data-sop-item/);
+  assert.match(approval, /wireSopLinks\(\$\('approval'\)\)/);
+});
+
+test('incident PDF is a decision brief with impact, demographics, and workflow accountability', () => {
+  assert.match(approval, /Mission Insights Decision Brief/);
+  assert.match(approval, /async function incidentMapGraphic\(job,location\)/);
+  assert.match(approval, /World_Dark_Gray_Base\/MapServer/);
+  assert.match(approval, /World_Dark_Gray_Reference\/MapServer/);
+  assert.match(approval, /size:width\+'\,'\+height,dpi:'144'/);
+  assert.match(approval, /p\.section\('Incident map',240\)/);
+  assert.match(approval, /const fieldGrid=\(entries,columns=2\)=>/);
+  assert.match(approval, /const auditEvent=e=>/);
+  assert.match(approval, /p\.fieldGrid\(\[\['Alert ID'/);
+  assert.match(approval, /p\.auditEvent\(e\)/);
+  assert.match(approval, /p\.section\('Approval workspace decision'\)/);
+  assert.match(approval, /p\.section\('Audit workflow and accountability'\)/);
+  assert.match(approval, /function normalizedAlertId\(value\)/);
+  assert.match(approval, /Mission Insights Impact Assessment/);
+  assert.match(approval, /ArcGIS Demographics and Business Analyst Context/);
+  assert.match(approval, /Applicable Standard Operating Procedures/);
+  assert.match(approval, /Triage Workflow and Accountability/);
+  assert.match(approval, /DEMOGRAPHICS_JSON:/);
+  assert.match(approval, /function latestDemographics\(detail\)/);
+  assert.match(approval, /decision-brief\.pdf/);
+});
+
+test('approval optionally records a transparent demo impact assessment', () => {
+  assert.match(approval, /Incident impact assessment/);
+  assert.match(approval, /id="impactAssets"/);
+  assert.match(approval, /id="impactPopulation"/);
+  assert.match(approval, /id="impactGeography"/);
+  assert.match(approval, /id="impactDisruption"/);
+  assert.match(approval, /id="impactTrend"/);
+  assert.match(approval, /id="impactConfidence"/);
+  assert.match(approval, /function impactAssessment\(\)/);
+  assert.match(approval, /score>=75\?'Critical':score>=50\?'High':score>=25\?'Moderate':'Low'/);
+  assert.match(approval, /Optional demo inputs left blank contribute 0 points/);
+  assert.doesNotMatch(approval, /if\(!assessment\.complete\)/);
+  assert.doesNotMatch(approval, /id="impactAssets" class="control" required/);
+  assert.match(approval, /'IMPACT_JSON:'\+JSON\.stringify/);
+  assert.match(approval, /function impactHistoryNote\(p=\{\}\)/);
+  assert.match(approval, /Mission asset relevance/);
+  assert.match(approval, /Demographics:/);
+  assert.match(approval, /Decision:.*Priority:.*Teams:/);
+  assert.match(approval, /history-detail/);
+  assert.match(approval, /Impact score:/);
+});
+
+test('Mission Insights uses distinct impact language while preserving scoring values', () => {
+  for(const phrase of ['Mission asset relevance','People potentially affected','Operational footprint','Mission continuity implications','Incident direction','Evidence strength'])assert.match(approval,new RegExp(phrase));
+  for(const v of ['value="25"','value="20"','value="10"','value="5"'])assert.match(approval,new RegExp(v));
+  assert.doesNotMatch(approval,/Critical-asset exposure|Population or personnel exposure|Trend and expected evolution|Confidence and corroboration/);
+  assert.match(approval,/Priority baseline:/);
+});
+
+test('approval page ends cleanly without rendered script remnants', () => {
+  assert.match(approval, /<\/script>\s*<\/body>\s*<\/html>\s*$/);
+  assert.equal((approval.match(/<\/html>/g)||[]).length,1);
+});
+
+test('impact assessment provides manageable ArcGIS demographics and Business Analyst infographics', () => {
+  assert.match(approval, /ArcGIS Demographics &amp; Business Analyst infographics/);
+  assert.match(approval, /<option value="emergency" selected>Emergency Information<\/option>/);
+  assert.match(approval, /Executive Summary/);
+  assert.match(approval, /Community Profile/);
+  assert.match(approval, /ACS Key Population &amp; Household Facts/);
+  assert.match(approval, /id="demographicRadius"/);
+  assert.match(approval, /Distance ring around incident/);
+  assert.match(approval, /<option value="1" selected>1-mile incident ring<\/option>/);
+  assert.match(approval, /<option value="25">25-mile incident ring<\/option>/);
+  assert.match(approval, /<option value="zip">Matched ZIP Code<\/option>/);
+  assert.match(approval, /areaType:'RingBuffer'/);
+  assert.match(approval, /layer:'US\.ZIP5'/);
+  assert.match(approval, /function applyDemographicSnapshot\(d\)/);
+  assert.match(approval, /wireDemographics\(previousDemographics\)/);
+  assert.match(approval, /class="not-loaded">Emergency Information · 1-mile incident ring · not loaded/);
+  assert.match(approval, /function loadDemographics\(\)/);
+  assert.match(approval, /Geoenrichment\/enrich/);
+  assert.match(approval, /KeyUSFacts\.TOTPOP_CY/);
+  assert.match(approval, /AtRisk\.ACSHHBPOV/);
+  assert.match(approval, /https:\/\/bao\.arcgis\.com\/esriBAO\//);
+  assert.match(approval, /may consume organizational credits/);
+});
+
 test('approval decision includes Alert in Teams Channel with a No default', () => {
   assert.match(approval, /Alert in Teams Channel<select id="alertstatus"/);
   assert.match(approval, /<option value="No" selected>No<\/option><option value="Yes">Yes<\/option>/);
   assert.match(approval, /extendedProperty\(j,'request_details','alertstatus','No'\)/);
+  assert.match(approval, /WFM_TEAMS_TEMPLATE='AMMib4vPRyysTXeIvlJlqQ'/);
+  assert.match(approval, /async function queueTeamsNotification\(job,detail,decision,priority,note\)/);
+  assert.match(approval, /if\(alertstatus==='Yes'\)/);
+  assert.match(approval, /jobTemplates\/'\+WFM_TEAMS_TEMPLATE\+'\/job/);
+  assert.match(approval, /Teams Notification Queued/);
+  assert.match(approval, /Decision saved and Teams notification queued in Workflow Manager/);
   assert.match(approval, /'request_details.alertstatus':alertstatus\|\|'No'/);
   assert.match(approval, /Teams Channel Status/);
   const requestDetails=workflowSpec.extendedPropertyTables.find(table=>table.tableName==='request_details');
