@@ -241,7 +241,13 @@ test('impact assessment provides manageable ArcGIS demographics and Business Ana
   assert.match(approval, /Geoenrichment\/enrich/);
   assert.match(approval, /KeyUSFacts\.TOTPOP_CY/);
   assert.match(approval, /AtRisk\.ACSHHBPOV/);
-  assert.match(approval, /https:\/\/bao\.arcgis\.com\/esriBAO\//);
+  assert.match(approval, /id="downloadInfographic"[^>]*disabled>Download selected infographic PDF<\/button>/);
+  assert.match(approval, /function createSelectedInfographicPdf\(\)/);
+  assert.match(approval, /state\.demographicSnapshot=d/);
+  assert.match(approval, /ARCGIS GEOENRICHMENT · DECISION SUPPORT INFOGRAPHIC/);
+  assert.match(approval, /Household access and vulnerability/);
+  assert.match(approval, /mission-insights-'\+safeFile\(d\.infographic/);
+  assert.doesNotMatch(approval, /https:\/\/bao\.arcgis\.com\/esriBAO\//);
   assert.match(approval, /may consume organizational credits/);
 });
 
