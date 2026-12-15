@@ -9,7 +9,7 @@
       "type": "Container",
       "bleed": true,
       "backgroundImage": {
-        "url": "https://jonpedder.github.io/ca_security_ops_v2_preview/assets/mission-insights-card-bg.png",
+        "url": "https://jonpedder.github.io/ca_security_ops/assets/mission-insights-card-bg.png",
         "fillMode": "Cover",
         "horizontalAlignment": "Center",
         "verticalAlignment": "Center"
@@ -25,7 +25,7 @@
               "items": [
                 {
                   "type": "Image",
-                  "url": "https://jonpedder.github.io/ca_security_ops_v2_preview/assets/mission-insights-shield.png",
+                  "url": "https://jonpedder.github.io/ca_security_ops/assets/mission-insights-shield.png",
                   "altText": "Mission Insights shield",
                   "size": "Medium",
                   "horizontalAlignment": "Center"
