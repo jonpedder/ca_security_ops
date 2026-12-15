@@ -152,6 +152,14 @@ test('only the manual saveTriage path can create a workflow job', () => {
   assert.match(html, /async function saveTriage\(d\)/);
 });
 
+test('Open Approval appears only for an existing workflow incident and deep-links to it', () => {
+  assert.match(html, /\+\(t\?'<button class="zoom-btn" id="openApprovalBtn">Open Approval<\/button>':''\)\+/);
+  assert.match(html, /if\(t\)\$\('openApprovalBtn'\)\.onclick=\(\)=>location\.assign\('approval\.html\?job='\+encodeURIComponent\(t\.jobId\)\)/);
+  assert.match(approvalHtml, /requestedJobId=new URLSearchParams\(location\.search\)\.get\('job'\)\|\|''/);
+  assert.match(approvalHtml, /state\.jobs\.some\(job=>job\.jobId===requestedJobId\)/);
+  assert.match(approvalHtml, /requestedJobId='';await selectJob\(jobId\)/);
+});
+
 test('triage optionally persists and restores the Mission Insights demo impact assessment', () => {
   assert.match(html, /id="triageImpact"/);
   assert.match(html, /id="triageImpactToggle"[^>]*aria-expanded="false"[^>]*aria-controls="triageImpactBody"/);
