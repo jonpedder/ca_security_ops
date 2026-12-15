@@ -21,6 +21,16 @@ test('settings page exposes all requested configuration sections and reset',()=>
   assert.match(settingsPage,/Medium is one-third larger than Small; Large is one-third larger than Medium/);
 });
 
+test('configuration is organized into task-focused category tabs',()=>{
+  for(const category of ['essentials','workflow','appearance','system']) assert.match(settingsPage,new RegExp('data-config-category="'+category+'"'));
+  for(const group of ['essentials','workflow','appearance','system']) assert.match(settingsPage,new RegExp('data-config-group="'+group+'"'));
+  assert.match(settingsPage,/function selectConfigCategory\(name,/);
+  assert.match(settingsPage,/section\.hidden=section\.dataset\.configGroup!==category/);
+  assert.match(settingsPage,/event\.key==='ArrowRight'/);
+  assert.match(settingsPage,/#settingsActions\{position:sticky;bottom:0/);
+  assert.match(settingsPage,/Choose a category to show only the settings needed for that task/);
+});
+
 test('settings includes a routed Mission Insights demo and interactive tour',()=>{
   assert.match(settingsPage,/id="videoTab"[^>]*aria-controls="videoPanel"[^>]*>Demo &amp; Tour</);
   assert.match(settingsPage,/id="demo-video-guide"/);
@@ -90,8 +100,8 @@ test('main application tab labels are configurable and sections collapse by defa
   assert.match(approval,/data-main-tab-key="operationsMap"/);
   assert.match(operations,/applyTabLabels\(document,appSettings\.tabLabels\)/);
   assert.match(approval,/applyTabLabels\(document,appSettings\.tabLabels\)/);
-  assert.match(settingsPage,/<details class="card"><summary>Status colors<\/summary>/);
-  assert.doesNotMatch(settingsPage,/<details class="card" open>/);
+  assert.match(settingsPage,/<details class="card config-section" data-config-group="appearance"><summary>Status colors<\/summary>/);
+  assert.doesNotMatch(settingsPage,/<details[^>]*data-config-group="appearance"[^>]* open>/);
 });
 
 test('app branding is configurable below settings templates',async()=>{
