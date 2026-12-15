@@ -27,7 +27,9 @@ test('guided tour supports spotlight navigation, keyboard controls, and cross-pa
   assert.match(tour,/nextPage:'\.\/index\.html'/);
 });
 test('operations tour covers filters, incidents, map, ticker, graph, triage, audit, and reports',()=>{
-  for(const phrase of ['Operational Brief','Filter the incident feed','Incident list','Map and map tools','Live incident ticker','Interactive incident graph','Select an incident','Initial triage workflow','Audit and incident reports'])assert.match(tour,new RegExp(phrase));
+  assert.doesNotMatch(operations,/id="briefBtn"|id="briefDialog"/);
+  assert.doesNotMatch(tour,/Start with the Operational Brief/);
+  for(const phrase of ['Filter the incident feed','Incident list','Map and map tools','Live incident ticker','Interactive incident graph','Select an incident','Initial triage workflow','Audit and incident reports'])assert.match(tour,new RegExp(phrase));
   assert.match(tour,/selectFirst\('\.card'\)/);
 });
 test('approval tour covers demographics, Teams, reports, and audit history',()=>{
