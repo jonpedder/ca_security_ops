@@ -58,7 +58,8 @@ test('triage queue shows watch area and location followed by description', () =>
   assert.match(approval, /dateRange'\)\.onchange=renderList/);
   assert.match(approval, /id="clearFilters"[^>]*>Clear all filters</);
   assert.match(approval, /clearFilters'\)\.onclick=\(\)=>\{/);
-  for(const id of ['search','watchArea','location','dateRange','specificDate','status']) assert.match(approval,new RegExp("\\$\\('"+id+"'\\)\\.value=''"));
+  for(const id of ['search','watchArea','location','dateRange','specificDate']) assert.match(approval,new RegExp("\\$\\('"+id+"'\\)\\.value=''"));
+  assert.match(approval,/\$\('status'\)\.value='__not_closed__'/);
   assert.match(approval,/\$\('persona'\)\.value='all'/);
   assert.match(approval, /function updateQueueFilters\(\)/);
   assert.match(approval, /!watchArea\|\|i\.area\.toLowerCase\(\)\.includes\(watchArea\.toLowerCase\(\)\)/);
@@ -81,10 +82,14 @@ test('loading triaged incidents status is red only while loading', () => {
   assert.match(approval, /classList\.remove\('loading'\)/);
 });
 
-test('approval status filter defaults to All statuses for demonstrations', () => {
+test('approval status filter defaults to all incidents except Closed', () => {
   assert.match(approval, /statusInitialized:false/);
-  assert.match(approval, /current=state\.statusInitialized\?sel\.value:''/);
-  assert.match(approval, /<option value="">All statuses<\/option>/);
+  assert.match(approval, /current=state\.statusInitialized\?sel\.value:'__not_closed__'/);
+  assert.match(approval, /<option value="__not_closed__">All except Closed<\/option>/);
+  assert.match(approval, /status==='__not_closed__'\?j\.jobStatus!=='Closed'/);
+  assert.match(approval, /hydrateQueueDetails\(jobs=filteredJobs\(\)\)/);
+  assert.match(approval, /\$\('status'\)\.value='__not_closed__';renderList\(\)/);
+  assert.match(approval, /requestedJob\?\.jobStatus==='Closed'\)\$\('status'\)\.value='Closed'/);
   assert.match(approval, /state\.statusInitialized=true/);
 });
 
