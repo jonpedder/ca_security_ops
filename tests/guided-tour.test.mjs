@@ -7,8 +7,11 @@ const [tour,operations,approval,settings]=await Promise.all([
   readFile(new URL('../approval.html',import.meta.url),'utf8'),
   readFile(new URL('../settings.html',import.meta.url),'utf8')
 ]);
-test('all primary pages expose the interactive guided tour',()=>{
-  for(const page of [operations,approval,settings])assert.match(page,/id="guidedTourBtn"[^>]*>Guided Tour</);
+test('Settings Demo & Tour launches the complete cross-page walkthrough without header clutter',()=>{
+  for(const page of [operations,approval,settings])assert.doesNotMatch(page,/id="guidedTourBtn"/);
+  assert.match(settings,/id="videoTab"[^>]*>Demo &amp; Tour</);
+  assert.match(settings,/id="startInteractiveDemo"[^>]*>Start interactive guided demo</);
+  assert.match(settings,/location\.href='\.\/index\.html\?tour=1'/);
   assert.match(operations,/createOperationsTour/);
   assert.match(approval,/createApprovalTour/);
   assert.match(settings,/createSettingsTour/);
