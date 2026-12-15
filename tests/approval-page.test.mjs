@@ -260,6 +260,9 @@ test('approval decision includes Alert in Teams Channel with a No default', () =
   assert.match(approval, /if\(alertstatus==='Yes'\)/);
   assert.match(approval, /jobTemplates\/'\+WFM_TEAMS_TEMPLATE\+'\/job/);
   assert.match(approval, /Teams Notification Queued/);
+  assert.match(approval, /sop=matchedSopsForDetail\(detail\)\[0\]\|\|null/);
+  assert.match(approval, /'request_details\.completion_notes':sopUrl/);
+  assert.match(approval, /SOP link '\+sop\.id/);
   assert.match(approval, /Decision saved and Teams notification queued in Workflow Manager/);
   assert.match(approval, /'request_details.alertstatus':alertstatus\|\|'No'/);
   assert.match(approval, /Teams Channel Status/);

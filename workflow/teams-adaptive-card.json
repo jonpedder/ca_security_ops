@@ -133,6 +133,12 @@
             { "title": "Alert ID", "value": "@{coalesce(triggerBody()?['alertId'], 'Not available')}" },
             { "title": "Workflow job", "value": "@{coalesce(triggerBody()?['jobId'], 'Not available')}" }
           ]
+        },
+        {
+          "type": "TextBlock",
+          "text": "@{if(empty(coalesce(triggerBody()?['sopUrl'], triggerBody()?['completionNotes'], '')), '', concat('[Open applicable SOP](', coalesce(triggerBody()?['sopUrl'], triggerBody()?['completionNotes']), ')'))}",
+          "wrap": true,
+          "spacing": "Small"
         }
       ]
     },

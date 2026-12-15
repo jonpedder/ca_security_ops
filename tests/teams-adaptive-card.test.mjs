@@ -26,3 +26,11 @@ test('Teams card provides adjacent links to Mission Insights and the incident so
   assert.match(card.actions[0].url,/missionInsightsUrl/);
   assert.match(card.actions[1].url,/incidentSourceUrl/);
 });
+
+test('Teams card includes an applicable SOP link only when a URL is supplied',()=>{
+  const sopLink=textBlocks.find(block=>String(block.text).includes('[Open applicable SOP]'));
+  assert.ok(sopLink);
+  assert.match(sopLink.text,/empty\(coalesce\(triggerBody\(\)\?\['sopUrl'\]/);
+  assert.match(sopLink.text,/triggerBody\(\)\?\['completionNotes'\]/);
+  assert.match(sopLink.text,/concat\('\[Open applicable SOP\]\('/);
+});
