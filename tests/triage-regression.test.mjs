@@ -260,6 +260,11 @@ test('audit trail converts structured comments to human-readable entries', () =>
   assert.match(html, /eventType:'Incident Registered'/);
   assert.match(html, /text\.startsWith\('DEMOGRAPHICS_JSON:'\)/);
   assert.match(html, /eventType:'Demographics Recorded'/);
+  assert.match(html, /function impactAuditSummary\(p=\{\}\)/);
+  assert.match(html, /note:impactAuditSummary\(p\)/);
+  assert.match(html, /Mission asset relevance/);
+  assert.match(html, /People potentially affected/);
+  assert.match(html, /audit-table td div\{white-space:pre-line/);
   assert.match(html, /incidentAuditSummary\(p\)/);
   assert.doesNotMatch(
     html,

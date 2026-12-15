@@ -185,6 +185,11 @@ test('approval optionally records a transparent demo impact assessment', () => {
   assert.doesNotMatch(approval, /if\(!assessment\.complete\)/);
   assert.doesNotMatch(approval, /id="impactAssets" class="control" required/);
   assert.match(approval, /'IMPACT_JSON:'\+JSON\.stringify/);
+  assert.match(approval, /function impactHistoryNote\(p=\{\}\)/);
+  assert.match(approval, /Mission asset relevance/);
+  assert.match(approval, /Demographics:/);
+  assert.match(approval, /Decision:.*Priority:.*Teams:/);
+  assert.match(approval, /history-detail/);
   assert.match(approval, /Impact score:/);
 });
 
