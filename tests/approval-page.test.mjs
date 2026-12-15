@@ -154,7 +154,11 @@ test('incident PDF is a decision brief with impact, demographics, and workflow a
   assert.match(approval, /World_Dark_Gray_Base\/MapServer/);
   assert.match(approval, /World_Dark_Gray_Reference\/MapServer/);
   assert.match(approval, /size:width\+'\,'\+height,dpi:'144'/);
-  assert.match(approval, /p\.section\('Incident map'\)/);
+  assert.match(approval, /p\.section\('Incident map',240\)/);
+  assert.match(approval, /const fieldGrid=\(entries,columns=2\)=>/);
+  assert.match(approval, /const auditEvent=e=>/);
+  assert.match(approval, /p\.fieldGrid\(\[\['Alert ID'/);
+  assert.match(approval, /p\.auditEvent\(e\)/);
   assert.match(approval, /p\.section\('Approval workspace decision'\)/);
   assert.match(approval, /p\.section\('Audit workflow and accountability'\)/);
   assert.match(approval, /function normalizedAlertId\(value\)/);
