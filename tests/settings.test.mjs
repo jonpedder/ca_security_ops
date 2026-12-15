@@ -166,7 +166,7 @@ test('incident time filter default is configurable below main app tab labels',()
 });
 
 test('triage starting values are configurable and applied only when no workflow record exists',()=>{
-  assert.match(settingsModule,/triageDefaults:\{priorityMode:'incident-severity',priority:'Medium',status:'Ready',impactExpanded:true,noteTemplate:/);
+  assert.match(settingsModule,/triageDefaults:\{priorityMode:'incident-severity',priority:'Medium',status:'Ready',impactExpanded:false,noteTemplate:/);
   assert.match(settingsModule,/\['incident-severity','fixed'\]\.includes\(priorityMode\)/);
   assert.match(settingsModule,/\['New','Ready','In Progress','Pending','On Hold'\]\.includes\(triageStatus\)/);
   for(const id of ['triageDefaultsSettings','defaultTriagePriorityMode','defaultTriagePriority','defaultTriageStatus','defaultImpactExpanded','defaultTriageNote'])assert.match(settingsPage,new RegExp('id="'+id+'"'));

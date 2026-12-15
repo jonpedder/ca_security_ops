@@ -154,6 +154,12 @@ test('only the manual saveTriage path can create a workflow job', () => {
 
 test('triage optionally persists and restores the Mission Insights demo impact assessment', () => {
   assert.match(html, /id="triageImpact"/);
+  assert.match(html, /id="triageImpactToggle"[^>]*aria-expanded="false"[^>]*aria-controls="triageImpactBody"/);
+  assert.match(html, /id="triageImpactBody" hidden/);
+  assert.match(html, /function setTriageImpactExpanded\(expanded\)/);
+  assert.match(html, /button\.innerHTML='<span aria-hidden="true">'\+\(expanded\?'▾':'▸'\)/);
+  assert.match(html, /expanded\?'Collapse':'Expand'/);
+  assert.match(html, /setTriageImpactExpanded\(appSettings\.triageDefaults\.impactExpanded\)/);
   for(const id of ['triageImpactAssets','triageImpactPopulation','triageImpactGeography','triageImpactDisruption','triageImpactTrend','triageImpactConfidence'])assert.match(html,new RegExp('id="'+id+'"'));
   assert.doesNotMatch(html, /if\(!impact\.complete\)/);
   assert.match(html, /Impact factors are optional in this demonstration/);
