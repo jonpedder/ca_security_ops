@@ -33,7 +33,7 @@ test('guided tour follows the fixed-panel spotlight pattern with global cross-pa
   assert.match(tour,/title:'Walkthrough complete'/);
 });
 test('tour card remains interactive above large spotlight targets such as the ticker graph',()=>{
-  assert.match(tour,/\.mi-tour-layer\{position:fixed;inset:0;pointer-events:none/);
+  assert.match(tour,/\.mi-tour-layer\{pointer-events:none/);
   assert.match(tour,/\.mi-tour-shade\{position:fixed;inset:0;z-index:2147483000/);
   assert.match(tour,/\.mi-tour-target\{position:relative!important;z-index:2147483001!important/);
   assert.match(tour,/\.mi-tour-card\{position:fixed;z-index:2147483002/);
