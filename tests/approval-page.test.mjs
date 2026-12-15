@@ -233,6 +233,12 @@ test('approval decision includes Alert in Teams Channel with a No default', () =
   assert.match(approval, /Alert in Teams Channel<select id="alertstatus"/);
   assert.match(approval, /<option value="No" selected>No<\/option><option value="Yes">Yes<\/option>/);
   assert.match(approval, /extendedProperty\(j,'request_details','alertstatus','No'\)/);
+  assert.match(approval, /WFM_TEAMS_TEMPLATE='AMMib4vPRyysTXeIvlJlqQ'/);
+  assert.match(approval, /async function queueTeamsNotification\(job,detail,decision,priority,note\)/);
+  assert.match(approval, /if\(alertstatus==='Yes'\)/);
+  assert.match(approval, /jobTemplates\/'\+WFM_TEAMS_TEMPLATE\+'\/job/);
+  assert.match(approval, /Teams Notification Queued/);
+  assert.match(approval, /Decision saved and Teams notification queued in Workflow Manager/);
   assert.match(approval, /'request_details.alertstatus':alertstatus\|\|'No'/);
   assert.match(approval, /Teams Channel Status/);
   const requestDetails=workflowSpec.extendedPropertyTables.find(table=>table.tableName==='request_details');
