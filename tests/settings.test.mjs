@@ -205,7 +205,9 @@ test('Help and How-to documents triage defaults and every operational report',()
 
 test('shared settings preserve immutable base defaults and versioned storage',()=>{
   assert.match(settingsModule,/export const BASE_DEFAULTS=deepFreeze/);
-  assert.match(settingsModule,/version:1/);
+  assert.match(settingsModule,/version:2/);
+  assert.match(settingsModule,/sourceVersion=Number\(input\.version\)\|\|1/);
+  assert.match(settingsModule,/sourceVersion>=2&&typeof input\.triageDefaults\?\.impactExpanded==='boolean'/);
   assert.match(settingsModule,/localStorage\.removeItem\(STORAGE_KEY\)/);
   assert.match(settingsModule,/PREVIEW_KEY='mission-insights-settings-preview-v1'/);
   assert.match(settingsModule,/export function applySettingsPreview/);
