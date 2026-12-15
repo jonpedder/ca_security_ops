@@ -108,6 +108,11 @@ test('demo approval lists every job created from the current triage template', (
   assert.match(approval, /state\.details\.clear\(\);state\.queueAttempted\.clear\(\)/);
 });
 
+test('operations reports retain the full incident description', () => {
+  assert.match(operations, /description:d\.description\|\|''/);
+  assert.match(operations, /line\(a\.incident\.description\|\|'No incident description provided\.'\)/);
+});
+
 test('approval page provides incident and active-triage PDF reports', () => {
   assert.match(approval, /src="\.\/vendor\/jspdf\.umd\.min\.js"/);
   assert.doesNotMatch(approval, /jspdf\/2\.5\.2/);
