@@ -59,11 +59,11 @@ test('header shows the authenticated ArcGIS username and full name', () => {
   assert.match(html, /await loadAuthenticatedUser\(\)/);
 });
 
-test('mobile header keeps authenticated identity visible without desktop controls', () => {
-  assert.match(html, /grid-template-columns:32px minmax\(90px,1fr\) 105px 62px/);
-  assert.match(html, /\.status-row\{display:contents\}/);
-  assert.match(html, /\.clocks,\.badge,\.brief-btn,\.health,\.status-row>a\{display:none\}/);
-  assert.match(html, /\.user-identity\{min-width:0;max-width:105px;text-align:right\}/);
+test('mobile header keeps authenticated identity and app navigation visible', () => {
+  assert.match(html, /\.header \.status-row\{display:flex;order:3;width:100%;margin:0;gap:6px/);
+  assert.match(html, /\.header \.status-row>a\{display:inline-flex\}/);
+  assert.match(html, /\.header \.health,\.header \.clocks,\.header \.badge\{display:none\}/);
+  assert.match(html, /\.header \.user-identity\{flex:0 0 105px\}/);
 });
 
 test('incident list uses the configured default time filter', () => {
