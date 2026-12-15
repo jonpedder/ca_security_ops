@@ -227,6 +227,8 @@ test('watch officers receive incident-type matched organization SOP links', () =
   assert.match(html, /d0a95db1d5e04abcb8b3910e0b750601/);
   assert.match(html, /Applicable Standard Operating Procedures/);
   assert.match(html, /async function openSopPdf\(itemId,target,fallback\)/);
+  assert.match(html, /function sopItemUrl\(itemId\)\{return PORTAL\+'\/sharing\/rest\/content\/items\/'\+itemId\+'\/data'\}/);
+  assert.doesNotMatch(html, /home\/item\.html\?id='\+itemId/);
   assert.match(html, /sharing\/rest\/content\/items\/.*\/data/);
   assert.match(html, /data-sop-item/);
   assert.match(html, /wireSopLinks\(el\)/);
