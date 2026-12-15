@@ -184,6 +184,16 @@ test('report labels and content defaults are configurable',()=>{
   assert.match(operations,/data-label-key="executiveSummaryReport"/);
 });
 
+test('Help and How-to includes a branded Microsoft Teams Adaptive Card example',()=>{
+  assert.match(settingsPage,/href="#teams-card">Teams card example/);
+  assert.match(settingsPage,/id="teams-card" class="card help-card"/);
+  for(const className of ['teams-example','teams-example__header','teams-example__status','teams-example__context','teams-example__footer','teams-example__action'])assert.match(settingsPage,new RegExp('class="[^"]*'+className));
+  for(const phrase of ['Incident decision notification','Transportation - Traffic and Roadways','Operational context','Watch officer assessment','MISSION INSIGHTS · OPERATIONAL WORKFLOW RECORD','Open in Mission Insights'])assert.match(settingsPage,new RegExp(phrase));
+  assert.match(settingsPage,/signed callback remains server-side/);
+  assert.match(settingsPage,/A queued dispatch is not the same as confirmed delivery/);
+  assert.match(settingsPage,/Priority and decision colors remain semantic/);
+});
+
 test('Help and How-to documents triage defaults and every operational report',()=>{
   for(const phrase of ['Configured defaults are starting values, not decisions','Watch Officer Report','Executive Summary Report','Active Triage PDF','Report scope:','Triage defaults:','Report defaults:'])assert.match(settingsPage,new RegExp(phrase));
   assert.match(settingsPage,/does not run a credit-consuming analysis/);
