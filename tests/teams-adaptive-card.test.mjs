@@ -18,3 +18,11 @@ test('Teams card preserves semantic priority and decision colors',()=>{
   assert.match(source,/triggerBody\(\)\?\['priority'\]/);
   assert.match(source,/triggerBody\(\)\?\['decision'\]/);
 });
+
+test('Teams card provides adjacent links to Mission Insights and the incident source',()=>{
+  assert.deepEqual(card.actions.map(action=>action.title),['Open in Mission Insights','Open Incident Source']);
+  assert.equal(card.actions[0].type,'Action.OpenUrl');
+  assert.equal(card.actions[1].type,'Action.OpenUrl');
+  assert.match(card.actions[0].url,/missionInsightsUrl/);
+  assert.match(card.actions[1].url,/incidentSourceUrl/);
+});

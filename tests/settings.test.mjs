@@ -56,7 +56,7 @@ test('settings includes printable operator help, live screenshots, and approval 
   assert.match(settingsPage,/summary\.append\(printButton\)/);
   assert.match(settingsPage,/event\.preventDefault\(\);event\.stopPropagation\(\)/);
   assert.match(settingsPage,/settings\.mjs\?v=20261215-1/);
-  assert.match(settingsPage,/help-pdf\.mjs\?v=20261215-2/);
+  assert.match(settingsPage,/help-pdf\.mjs\?v=20261215-3/);
   assert.match(helpPdf,/PDF download is unavailable\. Please reload the app and try again/);
   assert.match(helpPdf,/Unable to download this help PDF:/);
   assert.doesNotMatch(settingsPage,/Open the browser print dialog/);
@@ -69,6 +69,7 @@ test('settings includes printable operator help, live screenshots, and approval 
   assert.match(helpPdf,/Page '\+page\+' of '\+total/);
   assert.match(helpPdf,/\.decision-grid/);
   assert.match(helpPdf,/\.teams-example/);
+  assert.match(helpPdf,/querySelectorAll\('\.teams-example__action'\)/);
   assert.match(helpPdf,/figure\.screenshot/);
   assert.doesNotMatch(settingsPage,/\.onclick=\(\)=>\{preparePrint\(\);setTimeout\(\(\)=>window\.print\(\),50\)\}/);
   assert.match(settingsPage,/class="print-brand"/);
@@ -192,7 +193,7 @@ test('Help and How-to includes a branded Microsoft Teams Adaptive Card example',
   assert.match(settingsPage,/href="#teams-card">Teams card example/);
   assert.match(settingsPage,/id="teams-card" class="card help-card"/);
   for(const className of ['teams-example','teams-example__header','teams-example__status','teams-example__context','teams-example__footer','teams-example__action'])assert.match(settingsPage,new RegExp('class="[^"]*'+className));
-  for(const phrase of ['Incident decision notification','Transportation - Traffic and Roadways','Operational context','Watch officer assessment','MISSION INSIGHTS · OPERATIONAL WORKFLOW RECORD','Open in Mission Insights'])assert.match(settingsPage,new RegExp(phrase));
+  for(const phrase of ['Incident decision notification','Transportation - Traffic and Roadways','Operational context','Watch officer assessment','MISSION INSIGHTS · OPERATIONAL WORKFLOW RECORD','Open in Mission Insights','Open Incident Source'])assert.match(settingsPage,new RegExp(phrase));
   assert.match(settingsPage,/signed callback remains server-side/);
   assert.match(settingsPage,/A queued dispatch is not the same as confirmed delivery/);
   assert.match(settingsPage,/Priority and decision colors remain semantic/);

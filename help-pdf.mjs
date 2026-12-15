@@ -32,7 +32,7 @@ export function createHelpPdfGenerator(options){
       for(const section of el.querySelectorAll('.teams-example__context,.teams-example__section')){heading(section.querySelector('h4')?.textContent,3);const dl=section.querySelector('dl');if(dl)facts(dl);else text(section.querySelector('p')?.textContent,{size:9})}
       text(el.querySelector('.teams-example__footer strong')?.textContent,{size:9,bold:true,color:[0,59,92]});
       for(const span of el.querySelectorAll('.teams-example__footer span'))text(span.textContent,{size:8,color:[90,90,90]});
-      text(el.querySelector('.teams-example__action')?.textContent,{size:9,bold:true,color:[0,59,92]});space(7);
+      text([...el.querySelectorAll('.teams-example__action')].map(action=>action.textContent).join('   |   '),{size:9,bold:true,color:[0,59,92]});space(7);
     };
     const imageData=img=>{if(!img?.complete||!img.naturalWidth)return null;try{const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;canvas.getContext('2d').drawImage(img,0,0);return canvas.toDataURL('image/jpeg',.86)}catch{return null}};
     const figure=el=>{const img=el.querySelector('img'),data=imageData(img);if(data){const height=Math.min(225,contentWidth*img.naturalHeight/img.naturalWidth);ensure(height+28);doc.addImage(data,'JPEG',margin,y,contentWidth,height,undefined,'FAST');y+=height+8}text(el.querySelector('figcaption')?.textContent,{size:8,color:[90,90,90],leading:4});space(5)};

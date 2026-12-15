@@ -177,6 +177,7 @@
     }
   ],
   "actions": [
-    { "type": "Action.OpenUrl", "title": "Open in Mission Insights", "url": "@{triggerBody()?['missionInsightsUrl']}" }
+    { "type": "Action.OpenUrl", "title": "Open in Mission Insights", "url": "@{triggerBody()?['missionInsightsUrl']}" },
+    { "type": "Action.OpenUrl", "title": "Open Incident Source", "url": "@{triggerBody()?['incidentSourceUrl']}" }
   ]
 }
