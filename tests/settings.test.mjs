@@ -6,6 +6,7 @@ const settingsPage=await readFile(new URL('../settings.html',import.meta.url),'u
 const settingsModule=await readFile(new URL('../settings.mjs',import.meta.url),'utf8');
 const operations=await readFile(new URL('../index.html',import.meta.url),'utf8');
 const approval=await readFile(new URL('../approval.html',import.meta.url),'utf8');
+const helpPdf=await readFile(new URL('../help-pdf.mjs',import.meta.url),'utf8');
 
 test('settings page exposes all requested configuration sections and reset',()=>{
   for(const text of ['Status colors','Triage persona names','Incident icons','Button labels','Timing','Apply for review','Save settings','Reset to base defaults']) assert.match(settingsPage,new RegExp(text));
@@ -49,23 +50,26 @@ test('settings includes printable operator help, live screenshots, and approval 
   assert.match(settingsPage,/class="button download-pdf"/);
   assert.match(settingsPage,/const downloadIcon='<svg/);
   assert.match(settingsPage,/section-print download-pdf/);
-  assert.match(settingsPage,/function downloadHelpSectionPdf\(id,button\)/);
+  assert.match(settingsPage,/createHelpPdfGenerator/);
+  assert.match(settingsPage,/helpPdf\.downloadSection\(details\.id,printButton\)/);
   assert.match(settingsPage,/details\.open=false/);
   assert.match(settingsPage,/summary\.append\(printButton\)/);
   assert.match(settingsPage,/event\.preventDefault\(\);event\.stopPropagation\(\)/);
-  assert.match(settingsPage,/downloadHelpSectionPdf\(details\.id,printButton\)/);
   assert.match(settingsPage,/settings\.mjs\?v=20261215-1/);
-  assert.match(settingsPage,/PDF download is unavailable\. Please reload the app and try again/);
-  assert.match(settingsPage,/Unable to download this help PDF:/);
+  assert.match(settingsPage,/help-pdf\.mjs\?v=20261215-1/);
+  assert.match(helpPdf,/PDF download is unavailable\. Please reload the app and try again/);
+  assert.match(helpPdf,/Unable to download this help PDF:/);
   assert.doesNotMatch(settingsPage,/Open the browser print dialog/);
-  assert.match(settingsPage,/const filename=title\.replace/);
-  assert.match(settingsPage,/replace\(\/\^-\|-\$\/g,''\)\.toLowerCase\(\)\+'\.pdf'/);
+  assert.match(helpPdf,/title\.replace\(\/\[\^a-z0-9\]\+\/gi,'-'\)/);
   assert.match(settingsPage,/id="pdfDownloadStatus"/);
   assert.match(settingsPage,/function savePdfDownload\(doc,filename\)/);
   assert.match(settingsPage,/link\.download=filename/);
-  assert.match(settingsPage,/savePdfDownload\(doc,filename\)/);
-  assert.match(settingsPage,/Table of contents/);
-  assert.match(settingsPage,/Page '\+page\+' of '\+total/);
+  assert.match(settingsPage,/save:savePdfDownload/);
+  assert.match(helpPdf,/Table of contents/);
+  assert.match(helpPdf,/Page '\+page\+' of '\+total/);
+  assert.match(helpPdf,/\.decision-grid/);
+  assert.match(helpPdf,/\.teams-example/);
+  assert.match(helpPdf,/figure\.screenshot/);
   assert.doesNotMatch(settingsPage,/\.onclick=\(\)=>\{preparePrint\(\);setTimeout\(\(\)=>window\.print\(\),50\)\}/);
   assert.match(settingsPage,/class="print-brand"/);
   assert.match(settingsPage,/async function pdfLogoData\(\)/);
