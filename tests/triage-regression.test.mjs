@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const approvalHtml = await readFile(new URL('../approval.html', import.meta.url), 'utf8');
 const manifest = await readFile(new URL('../manifest.json', import.meta.url), 'utf8');
+const popupReport = await readFile(new URL('../popup-incident-report.mjs', import.meta.url), 'utf8');
 
 test('application branding uses configurable app name, subtitle, and logo', () => {
   assert.match(html, /<title>Mission Insights<\/title>/);
@@ -185,10 +186,22 @@ test('map popup uses application branding and creates an emailable incident repo
   assert.match(html, /watch-popup__brand-name/);
   assert.match(html, /appSettings\.branding\.appName/);
   assert.match(html, /Download emailable incident report/);
-  assert.match(html, /async function downloadPopupIncidentReport\(d\)/);
-  assert.match(html, /async function exportPopupAlertPdf\(d\)/);
+  assert.match(html, /async function downloadPopupIncidentReport\(d,graphic,attributes\)/);
+  assert.match(html, /async function exportPopupAlertPdf\(d,graphic,attributes,includeDemographics\)/);
   assert.match(html, /await exportAuditPdf\(\)/);
-  assert.match(html, /all incident, impact, demographic, SOP, and workflow information currently available/);
+  assert.match(html, /optional live ArcGIS demographics/);
+  assert.match(html, /GeoEnrichment may consume organizational credits/);
+  assert.match(html, /createPopupIncidentReport/);
+  assert.match(popupReport, /EMAIL-READY INCIDENT BRIEF/);
+  assert.match(popupReport, /Incident-focused operational map/);
+  assert.match(popupReport, /Published alert and watch-area information/);
+  assert.match(popupReport, /Initial impact screening/);
+  assert.match(popupReport, /ArcGIS demographic decision-support context/);
+  assert.match(popupReport, /Applicable published Standard Operating Procedures/);
+  assert.match(popupReport, /Workflow, accountability, and distribution status/);
+  assert.match(popupReport, /Decision-maker verification checklist/);
+  assert.match(popupReport, /publishedSopDetails/);
+  assert.match(popupReport, /focusedMap/);
 });
 
 test('Home and bookmark navigation use valid ArcGIS geometries and viewpoints', () => {
