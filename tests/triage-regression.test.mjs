@@ -134,6 +134,15 @@ test('initial triage claims a newly created group-assigned job before updating i
   );
 });
 
+test('saved triage records notify the open Incident Approval queue', () => {
+  assert.match(html, /WORKFLOW_CHANGE_KEY='missionInsights\.workflowChanged'/);
+  assert.match(html, /new BroadcastChannel\('mission-insights-workflow'\)/);
+  assert.match(html, /function notifyWorkflowChange\(jobId\)/);
+  assert.match(html, /localStorage\.setItem\(WORKFLOW_CHANGE_KEY,JSON\.stringify\(change\)\)/);
+  assert.match(html, /notifyWorkflowChange\(t\.jobId\)/);
+  assert.match(html, /refreshed the Incident Approval queue/);
+});
+
 test('triage only reuses jobs created from the current audited template', () => {
   assert.match(html, /fields:\['jobId','jobName','jobStatus','priority','closed','createdDate','jobTemplateId'\]/);
   assert.match(html, /x\.jobTemplateId===WFM_TEMPLATE/);

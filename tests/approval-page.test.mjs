@@ -18,6 +18,14 @@ test('refresh and triage PDF actions are right-aligned in the workflow queue hea
   assert.match(approval, /\.queue-actions\{[^}]*display:flex[^}]*gap:8px/);
 });
 
+test('approval queue refreshes and selects jobs saved from the Operations Map', () => {
+  assert.match(approval,/WORKFLOW_CHANGE_KEY='missionInsights\.workflowChanged'/);
+  assert.match(approval,/new BroadcastChannel\('mission-insights-workflow'\)/);
+  assert.match(approval,/async function receiveWorkflowChange\(change\)/);
+  assert.match(approval,/requestedJobId=change\.jobId;await loadJobs\(\)/);
+  assert.match(approval,/addEventListener\('storage'/);
+});
+
 test('approval page lists ALERT workflow jobs and exposes persona filters', () => {
   assert.match(approval, /jobName LIKE 'ALERT_%'/);
   assert.match(approval, /id="persona"/);
