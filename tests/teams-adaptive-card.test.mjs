@@ -80,8 +80,9 @@ test('Teams card shows the 0 to 100 Mission Impact progress bar and factors',()=
   assert.ok(textBlocks.find(block=>block.text==='MISSION IMPACT SCORE'));
   assert.ok(textBlocks.find(block=>block.text==='0'));
   assert.ok(textBlocks.find(block=>block.text==='100'));
-  assert.match(source,/repeat\('█'/);
-  assert.match(source,/repeat\('░'/);
+  assert.doesNotMatch(source,/repeat\(/);
+  assert.match(source,/substring\('██████████'/);
+  assert.match(source,/substring\('░░░░░░░░░░'/);
   assert.match(source,/impactScore/);
   for(const factor of ['hazardSeverity','criticalAssets','populationExposure','geographicExposure','operationalDisruption','trend','confidence'])assert.match(source,new RegExp(factor));
 });
