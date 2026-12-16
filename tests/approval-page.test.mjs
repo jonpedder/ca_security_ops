@@ -256,7 +256,7 @@ test('approval decision includes Alert in Teams Channel with a No default', () =
   assert.match(approval, /<option value="No" selected>No<\/option><option value="Yes">Yes<\/option>/);
   assert.match(approval, /extendedProperty\(j,'request_details','alertstatus','No'\)/);
   assert.match(approval, /WFM_TEAMS_TEMPLATE='AMMib4vPRyysTXeIvlJlqQ'/);
-  assert.match(approval, /async function queueTeamsNotification\(job,detail,decision,priority,note,assessment,demographics\)/);
+  assert.match(approval, /async function queueTeamsNotification\(job,detail,decision,priority,note,assessment,demographics,executive\)/);
   assert.match(approval, /if\(alertstatus==='Yes'\)/);
   assert.match(approval, /jobTemplates\/'\+WFM_TEAMS_TEMPLATE\+'\/job/);
   assert.match(approval, /Teams Notification Queued/);
@@ -264,8 +264,17 @@ test('approval decision includes Alert in Teams Channel with a No default', () =
   assert.match(approval, /completionNotes=JSON\.stringify\(\{version:1,sop:/);
   assert.match(approval, /demographics:demographics\?/);
   assert.match(approval, /impact:assessment\?/);
+  assert.match(approval, /executive:executive\|\|null/);
+  assert.match(approval, /id="executiveEngagement"/);
+  assert.match(approval, /Executive Awareness · Awareness Only/);
+  assert.match(approval, /Executive Advisory · Monitor/);
+  assert.match(approval, /Executive Action Required · Action Required/);
+  assert.match(approval, /id="situationSummary"/);
+  assert.match(approval, /id="operationalImpactLevel"/);
+  assert.match(approval, /id="watchActions"/);
+  assert.match(approval, /id="executiveActions"/);
   assert.match(approval, /'request_details\.completion_notes':completionNotes/);
-  assert.match(approval, /queueTeamsNotification\(job,state\.details\.get\(job\.jobId\),decision,priority,note,assessment,demographics\)/);
+  assert.match(approval, /queueTeamsNotification\(job,state\.details\.get\(job\.jobId\),decision,priority,note,assessment,demographics,executive\)/);
   assert.match(approval, /SOP link '\+sop\.id/);
   assert.match(approval, /Decision saved and Teams notification queued in Workflow Manager/);
   assert.match(approval, /'request_details.alertstatus':alertstatus\|\|'No'/);

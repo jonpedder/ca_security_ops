@@ -41,11 +41,33 @@ test('Teams card shows retained demographics only when a snapshot exists',()=>{
   const heading=textBlocks.find(block=>block.text==='ARCGIS DEMOGRAPHIC SNAPSHOT');
   assert.ok(heading);
   const container=card.body.find(block=>block.items?.includes(heading));
-  assert.match(container.isVisible,/demographics/);
+  assert.equal(container.id,'demographicDetails');
+  assert.equal(container.isVisible,false);
+  const toggle=actionSets.find(set=>set.actions?.some(action=>action.title==='Toggle Demographics'));
+  assert.match(toggle.isVisible,/demographics/);
   assert.match(source,/Total population/);
   assert.match(source,/Daytime population/);
   assert.match(source,/householdsBelowPoverty/);
   assert.match(source,/householdsWithDisability/);
+});
+
+test('Teams card prioritizes reviewed executive engagement, summary, impact, and actions',()=>{
+  for(const heading of ['SITUATION SUMMARY','EXECUTIVE ENGAGEMENT','OPERATIONAL IMPACT','RECOMMENDED ACTIONS'])assert.ok(textBlocks.find(block=>block.text===heading),heading);
+  for(const value of ['leadershipAction','incidentStatus','reviewedAt','infrastructure','disruption','scope','consequences','watchActions','executiveActions'])assert.match(source,new RegExp(value));
+  assert.match(source,/Executive Action Required/);
+  assert.match(source,/Executive Advisory/);
+  assert.match(source,/Executive Awareness/);
+});
+
+test('Teams card collapses supporting details for mobile review',()=>{
+  for(const id of ['impactFactorDetails','demographicDetails','operationalContext','incidentDescription','watchAssessment']){
+    const block=card.body.find(item=>item.id===id)||card.body.flatMap(item=>item.items||[]).find(item=>item.id===id);
+    assert.equal(block?.isVisible,false,id);
+  }
+  const titles=actionSets.flatMap(set=>set.actions||[]).map(action=>action.title);
+  assert.ok(titles.includes('Toggle Impact Factors'));
+  assert.ok(titles.includes('Toggle Incident Record'));
+  assert.ok(titles.includes('Toggle Demographics'));
 });
 
 test('Teams card shows the 0 to 100 Mission Impact progress bar and factors',()=>{
