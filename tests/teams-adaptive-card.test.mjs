@@ -73,6 +73,8 @@ test('Teams card collapses supporting details for mobile review',()=>{
   }
   const titles=actionSets.flatMap(set=>set.actions||[]).map(action=>action.title);
   assert.ok(titles.includes('Toggle Impact Factors'));
+  const impactToggle=actionSets.find(set=>set.actions?.some(action=>action.title==='Toggle Impact Factors'));
+  assert.match(impactToggle.isVisible,/impact/);
   assert.ok(titles.includes('Toggle Incident Record'));
   assert.ok(titles.includes('Toggle Demographics'));
 });

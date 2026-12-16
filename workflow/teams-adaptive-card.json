@@ -296,8 +296,15 @@
       "type": "ActionSet",
       "separator": true,
       "spacing": "Medium",
+      "isVisible": "@{not(empty(coalesce(triggerBody()?['impactScore'], json(if(startsWith(trim(coalesce(triggerBody()?['completionNotes'], '')), '{'), triggerBody()?['completionNotes'], '{}'))?['impact']?['score'])))}",
       "actions": [
-        { "type": "Action.ToggleVisibility", "title": "Toggle Impact Factors", "targetElements": ["impactFactorDetails"] },
+        { "type": "Action.ToggleVisibility", "title": "Toggle Impact Factors", "targetElements": ["impactFactorDetails"] }
+      ]
+    },
+    {
+      "type": "ActionSet",
+      "spacing": "Small",
+      "actions": [
         { "type": "Action.ToggleVisibility", "title": "Toggle Incident Record", "targetElements": ["operationalContext", "incidentDescription", "watchAssessment"] }
       ]
     },
