@@ -97,9 +97,18 @@ test('app uses global rather than statewide monitoring terminology', () => {
 test('triage, popup, and resize interactions do not clear the selected incident', () => {
   assert.match(
     html,
-    /!e\.target\.closest\('\.card,\.right,\.resize-grip,\.esri-popup,\.esri-popup__button'\)/,
+    /!e\.target\.closest\('#details,\.card,\.right,\.resize-grip,\.esri-popup,\.esri-popup__button'\)/,
     'the document click-away handler must exclude triage, popup, and resize controls'
   );
+});
+
+test('expanding Mission Insights impact preserves the selected record and expansion state', () => {
+  assert.match(html,/impactExpanded:new globalThis\.Map\(\)/);
+  assert.match(html,/function wireTriageImpact\(previous,incidentId\)/);
+  assert.match(html,/event\.preventDefault\(\);event\.stopPropagation\(\)/);
+  assert.match(html,/state\.impactExpanded\.set\(incidentId,expanded\)/);
+  assert.match(html,/state\.impactExpanded\.has\(incidentId\)\?state\.impactExpanded\.get\(incidentId\)/);
+  assert.match(html,/wireTriageImpact\(impact,d\.id\)/);
 });
 
 test('automatic alert refresh preserves in-progress triage form work', () => {
@@ -176,7 +185,7 @@ test('triage optionally persists and restores the Mission Insights demo impact a
   assert.match(html, /function setTriageImpactExpanded\(expanded\)/);
   assert.match(html, /button\.innerHTML='<span aria-hidden="true">'\+\(expanded\?'▾':'▸'\)/);
   assert.match(html, /expanded\?'Collapse':'Expand'/);
-  assert.match(html, /setTriageImpactExpanded\(appSettings\.triageDefaults\.impactExpanded\)/);
+  assert.match(html, /setTriageImpactExpanded\(state\.impactExpanded\.has\(incidentId\)\?state\.impactExpanded\.get\(incidentId\):appSettings\.triageDefaults\.impactExpanded\)/);
   for(const id of ['triageImpactAssets','triageImpactPopulation','triageImpactGeography','triageImpactDisruption','triageImpactTrend','triageImpactConfidence'])assert.match(html,new RegExp('id="'+id+'"'));
   assert.doesNotMatch(html, /if\(!impact\.complete\)/);
   assert.match(html, /Impact factors are optional in this demonstration/);
