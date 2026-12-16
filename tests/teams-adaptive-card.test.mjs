@@ -12,6 +12,12 @@ test('Teams Adaptive Card uses the Mission Insights amber warning accent for bra
   for(const text of branded)assert.equal(textBlocks.find(block=>block.text===text)?.color,'Warning',text);
   assert.doesNotMatch(source,/"color"\s*:\s*"Accent"/);
 });
+test('Teams card safely supports both structured and legacy completion notes',()=>{
+  assert.match(source,/startsWith\(trim\(coalesce\(triggerBody\(\)\?\['completionNotes'\]/);
+  assert.doesNotMatch(source,/json\(if\(empty\(triggerBody\(\)\?\['completionNotes'\]/);
+  assert.match(source,/triggerBody\(\)\?\['completionNotes'\]\), triggerBody\(\)\?\['sopUrl'\]/);
+});
+
 test('Teams card preserves semantic priority and decision colors',()=>{
   assert.match(source,/'Attention'/);
   assert.match(source,/'Good'/);
