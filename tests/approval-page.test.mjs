@@ -54,6 +54,8 @@ test('triage queue shows watch area and location followed by description', () =>
   assert.match(approval, /specificDate'\)\.onchange=renderList/);
   assert.match(approval, /function jobCreatedTime\(value\)/);
   assert.match(approval, /created=jobCreatedTime\(j\.createdDate\)/);
+  assert.match(approval, /sort\(\(a,b\)=>jobCreatedTime\(b\.createdDate\)-jobCreatedTime\(a\.createdDate\)\)/);
+  assert.doesNotMatch(approval, /Number\(b\.createdDate\|\|0\)-Number\(a\.createdDate\|\|0\)/);
   assert.match(approval, /!cutoff\|\|created>=cutoff/);
   assert.match(approval, /dateRange'\)\.onchange=renderList/);
   assert.match(approval, /id="clearFilters"[^>]*>Clear all filters</);
