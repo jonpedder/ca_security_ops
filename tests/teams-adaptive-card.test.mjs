@@ -4,8 +4,8 @@ import fs from 'node:fs';
 const file=new URL('../workflow/teams-adaptive-card.json',import.meta.url);
 const source=fs.readFileSync(file,'utf8');
 const card=JSON.parse(source);
-const textBlocks=[];
-const walk=value=>{if(Array.isArray(value))return value.forEach(walk);if(!value||typeof value!=='object')return;if(value.type==='TextBlock')textBlocks.push(value);Object.values(value).forEach(walk)};
+const textBlocks=[],actionSets=[];
+const walk=value=>{if(Array.isArray(value))return value.forEach(walk);if(!value||typeof value!=='object')return;if(value.type==='TextBlock')textBlocks.push(value);if(value.type==='ActionSet')actionSets.push(value);Object.values(value).forEach(walk)};
 walk(card);
 test('Teams Adaptive Card uses the Mission Insights amber warning accent for branded headings',()=>{
   const branded=['MISSION INSIGHTS','WATCH CENTER','INCIDENT DECISION NOTIFICATION','OPERATIONAL CONTEXT','INCIDENT DESCRIPTION','WATCH OFFICER ASSESSMENT','MISSION INSIGHTS · OPERATIONAL WORKFLOW RECORD'];
@@ -27,10 +27,33 @@ test('Teams card provides adjacent links to Mission Insights and the incident so
   assert.match(card.actions[1].url,/incidentSourceUrl/);
 });
 
-test('Teams card includes an applicable SOP link only when a URL is supplied',()=>{
-  const sopLink=textBlocks.find(block=>String(block.text).includes('[Open applicable SOP]'));
+test('Teams card includes an SOP link and button only when a URL is supplied',()=>{
+  const sopLink=textBlocks.find(block=>String(block.text).includes("?['sop']?['title']"));
+  const sopActions=actionSets.find(set=>set.actions?.some(action=>action.title==='Open Applicable SOP'));
   assert.ok(sopLink);
-  assert.match(sopLink.text,/empty\(coalesce\(triggerBody\(\)\?\['sopUrl'\]/);
-  assert.match(sopLink.text,/triggerBody\(\)\?\['completionNotes'\]/);
-  assert.match(sopLink.text,/concat\('\[Open applicable SOP\]\('/);
+  assert.ok(sopActions);
+  assert.match(sopLink.isVisible,/not\(empty/);
+  assert.match(sopActions.isVisible,/not\(empty/);
+  assert.match(sopActions.actions[0].url,/completionNotes/);
+});
+
+test('Teams card shows retained demographics only when a snapshot exists',()=>{
+  const heading=textBlocks.find(block=>block.text==='ARCGIS DEMOGRAPHIC SNAPSHOT');
+  assert.ok(heading);
+  const container=card.body.find(block=>block.items?.includes(heading));
+  assert.match(container.isVisible,/demographics/);
+  assert.match(source,/Total population/);
+  assert.match(source,/Daytime population/);
+  assert.match(source,/householdsBelowPoverty/);
+  assert.match(source,/householdsWithDisability/);
+});
+
+test('Teams card shows the 0 to 100 Mission Impact progress bar and factors',()=>{
+  assert.ok(textBlocks.find(block=>block.text==='MISSION IMPACT SCORE'));
+  assert.ok(textBlocks.find(block=>block.text==='0'));
+  assert.ok(textBlocks.find(block=>block.text==='100'));
+  assert.match(source,/repeat\('█'/);
+  assert.match(source,/repeat\('░'/);
+  assert.match(source,/impactScore/);
+  for(const factor of ['hazardSeverity','criticalAssets','populationExposure','geographicExposure','operationalDisruption','trend','confidence'])assert.match(source,new RegExp(factor));
 });

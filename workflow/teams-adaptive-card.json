@@ -117,6 +117,45 @@
     },
     {
       "type": "Container",
+      "separator": true,
+      "spacing": "Medium",
+      "isVisible": "@{not(empty(coalesce(triggerBody()?['impactScore'], json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['impact']?['score'])))}",
+      "items": [
+        { "type": "TextBlock", "text": "MISSION IMPACT SCORE", "size": "Small", "weight": "Bolder", "color": "Warning" },
+        { "type": "TextBlock", "text": "@{concat(string(coalesce(triggerBody()?['impactScore'], json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['impact']?['score'], 0)), ' / 100 · ', coalesce(triggerBody()?['impactBand'], json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['impact']?['band'], 'Unclassified'))}", "size": "Large", "weight": "Bolder", "color": "@{if(greaterOrEquals(int(coalesce(triggerBody()?['impactScore'], json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['impact']?['score'], 0)), 70), 'Attention', if(greaterOrEquals(int(coalesce(triggerBody()?['impactScore'], json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['impact']?['score'], 0)), 40), 'Warning', 'Good'))}", "wrap": true },
+        { "type": "ColumnSet", "spacing": "Small", "columns": [
+          { "type": "Column", "width": "auto", "items": [{ "type": "TextBlock", "text": "0", "size": "Small", "isSubtle": true }] },
+          { "type": "Column", "width": "stretch", "items": [{ "type": "TextBlock", "text": "@{concat(repeat('█', div(int(coalesce(triggerBody()?['impactScore'], json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['impact']?['score'], 0)), 5)), repeat('░', sub(20, div(int(coalesce(triggerBody()?['impactScore'], json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['impact']?['score'], 0)), 5))))}", "fontType": "Monospace", "size": "Medium", "horizontalAlignment": "Center", "wrap": false, "color": "@{if(greaterOrEquals(int(coalesce(triggerBody()?['impactScore'], json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['impact']?['score'], 0)), 70), 'Attention', if(greaterOrEquals(int(coalesce(triggerBody()?['impactScore'], json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['impact']?['score'], 0)), 40), 'Warning', 'Good'))}" }] },
+          { "type": "Column", "width": "auto", "items": [{ "type": "TextBlock", "text": "100", "size": "Small", "isSubtle": true, "horizontalAlignment": "Right" }] }
+        ] },
+        { "type": "TextBlock", "text": "@{concat('Priority baseline ', string(coalesce(json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['impact']?['factors']?['hazardSeverity'], 0)), ' · Mission assets ', string(coalesce(json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['impact']?['factors']?['criticalAssets'], 0)), ' · People ', string(coalesce(json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['impact']?['factors']?['populationExposure'], 0)), ' · Footprint ', string(coalesce(json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['impact']?['factors']?['geographicExposure'], 0)))}", "size": "Small", "isSubtle": true, "wrap": true },
+        { "type": "TextBlock", "text": "@{concat('Continuity ', string(coalesce(json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['impact']?['factors']?['operationalDisruption'], 0)), ' · Direction ', string(coalesce(json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['impact']?['factors']?['trend'], 0)), ' · Evidence ', string(coalesce(json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['impact']?['factors']?['confidence'], 0)))}", "size": "Small", "isSubtle": true, "wrap": true }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "separator": true,
+      "spacing": "Medium",
+      "isVisible": "@{not(empty(json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['demographics']))}",
+      "items": [
+        { "type": "TextBlock", "text": "ARCGIS DEMOGRAPHIC SNAPSHOT", "size": "Small", "weight": "Bolder", "color": "Warning" },
+        { "type": "FactSet", "facts": [
+          { "title": "Profile", "value": "@{coalesce(json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['demographics']?['profile'], 'Emergency Information')}" },
+          { "title": "Study area", "value": "@{coalesce(json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['demographics']?['studyArea'], 'Not specified')}" },
+          { "title": "Total population", "value": "@{formatNumber(int(coalesce(json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['demographics']?['metrics']?['totalPopulation'], 0)), 'N0')}" },
+          { "title": "Daytime population", "value": "@{formatNumber(int(coalesce(json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['demographics']?['metrics']?['daytimePopulation'], 0)), 'N0')}" },
+          { "title": "Households", "value": "@{formatNumber(int(coalesce(json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['demographics']?['metrics']?['totalHouseholds'], 0)), 'N0')}" },
+          { "title": "Children / seniors", "value": "@{concat(formatNumber(int(coalesce(json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['demographics']?['metrics']?['childPopulation'], 0)), 'N0'), ' / ', formatNumber(int(coalesce(json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['demographics']?['metrics']?['seniorPopulation'], 0)), 'N0'))}" },
+          { "title": "Below poverty", "value": "@{formatNumber(int(coalesce(json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['demographics']?['metrics']?['householdsBelowPoverty'], 0)), 'N0')}" },
+          { "title": "No internet", "value": "@{formatNumber(int(coalesce(json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['demographics']?['metrics']?['noInternetAccess'], 0)), 'N0')}" },
+          { "title": "Disability", "value": "@{formatNumber(int(coalesce(json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['demographics']?['metrics']?['householdsWithDisability'], 0)), 'N0')}" }
+        ] },
+        { "type": "TextBlock", "text": "@{coalesce(json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['demographics']?['source'], 'ArcGIS GeoEnrichment')}", "size": "Small", "isSubtle": true, "wrap": true }
+      ]
+    },
+    {
+      "type": "Container",
       "style": "emphasis",
       "separator": true,
       "spacing": "Medium",
@@ -136,9 +175,17 @@
         },
         {
           "type": "TextBlock",
-          "text": "@{if(empty(coalesce(triggerBody()?['sopUrl'], triggerBody()?['completionNotes'], '')), '', concat('[Open applicable SOP](', coalesce(triggerBody()?['sopUrl'], triggerBody()?['completionNotes']), ')'))}",
+          "text": "@{concat('[', coalesce(triggerBody()?['sopTitle'], json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['sop']?['title'], 'Applicable SOP'), '](', if(empty(triggerBody()?['sopUrl']), json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['sop']?['url'], triggerBody()?['sopUrl']), ')')}",
+          "isVisible": "@{not(empty(if(empty(triggerBody()?['sopUrl']), json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['sop']?['url'], triggerBody()?['sopUrl'])))}",
           "wrap": true,
           "spacing": "Small"
+        },
+        {
+          "type": "ActionSet",
+          "isVisible": "@{not(empty(if(empty(triggerBody()?['sopUrl']), json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['sop']?['url'], triggerBody()?['sopUrl'])))}",
+          "actions": [
+            { "type": "Action.OpenUrl", "title": "Open Applicable SOP", "url": "@{if(empty(triggerBody()?['sopUrl']), json(if(empty(triggerBody()?['completionNotes']), '{}', triggerBody()?['completionNotes']))?['sop']?['url'], triggerBody()?['sopUrl'])}" }
+          ]
         }
       ]
     },
