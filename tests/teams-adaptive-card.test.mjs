@@ -67,8 +67,9 @@ test('Teams card prioritizes reviewed executive engagement, summary, impact, and
 
 test('Teams card collapses supporting details for mobile review',()=>{
   for(const id of ['impactFactorDetails','demographicDetails','operationalContext','incidentDescription','watchAssessment']){
-    const block=card.body.find(item=>item.id===id)||card.body.flatMap(item=>item.items||[]).find(item=>item.id===id);
-    assert.equal(block?.isVisible,false,id);
+    const block=card.body.find(item=>item.id===id);
+    assert.ok(block,'root-level '+id);
+    assert.equal(block.isVisible,false,id);
   }
   const titles=actionSets.flatMap(set=>set.actions||[]).map(action=>action.title);
   assert.ok(titles.includes('Toggle Impact Factors'));
