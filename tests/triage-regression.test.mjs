@@ -143,6 +143,10 @@ test('initial triage claims a newly created group-assigned job before updating i
   );
 });
 
+test('new triage records retain the original incident source URL for Teams', () => {
+  assert.match(html,/INCIDENT_JSON:'\+JSON\.stringify\(\{\.\.\.mappedProperties\(d\),incidentSourceUrl:d\.url\|\|''\}\)/);
+});
+
 test('saved triage records notify the open Incident Approval queue', () => {
   assert.match(html, /WORKFLOW_CHANGE_KEY='missionInsights\.workflowChanged'/);
   assert.match(html, /new BroadcastChannel\('mission-insights-workflow'\)/);

@@ -317,6 +317,18 @@
       ]
     },
     {
+      "type": "ActionSet",
+      "spacing": "Small",
+      "isVisible": "@{not(empty(if(empty(triggerBody()?['incidentSourceUrl']), json(if(startsWith(trim(coalesce(triggerBody()?['completionNotes'], '')), '{'), triggerBody()?['completionNotes'], '{}'))?['links']?['incidentSourceUrl'], triggerBody()?['incidentSourceUrl'])))}",
+      "actions": [
+        {
+          "type": "Action.OpenUrl",
+          "title": "Open Incident Source",
+          "url": "@{if(empty(triggerBody()?['incidentSourceUrl']), json(if(startsWith(trim(coalesce(triggerBody()?['completionNotes'], '')), '{'), triggerBody()?['completionNotes'], '{}'))?['links']?['incidentSourceUrl'], triggerBody()?['incidentSourceUrl'])}"
+        }
+      ]
+    },
+    {
       "type": "Container",
       "style": "emphasis",
       "separator": true,
@@ -330,7 +342,10 @@
     }
   ],
   "actions": [
-    { "type": "Action.OpenUrl", "title": "Open in Mission Insights", "url": "@{triggerBody()?['missionInsightsUrl']}" },
-    { "type": "Action.OpenUrl", "title": "Open Incident Source", "url": "@{triggerBody()?['incidentSourceUrl']}" }
+    {
+      "type": "Action.OpenUrl",
+      "title": "Open in Mission Insights",
+      "url": "@{if(empty(triggerBody()?['missionInsightsUrl']), coalesce(json(if(startsWith(trim(coalesce(triggerBody()?['completionNotes'], '')), '{'), triggerBody()?['completionNotes'], '{}'))?['links']?['missionInsightsUrl'], 'https://jonpedder.github.io/ca_security_ops/approval.html'), triggerBody()?['missionInsightsUrl'])}"
+    }
   ]
 }
