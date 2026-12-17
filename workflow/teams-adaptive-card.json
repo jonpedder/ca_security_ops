@@ -293,38 +293,52 @@
       ]
     },
     {
-      "type": "ActionSet",
+      "type": "ColumnSet",
       "separator": true,
-      "spacing": "Medium",
-      "isVisible": "@{not(equals(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score']), null))}",
-      "actions": [
-        { "type": "Action.ToggleVisibility", "title": "Toggle Impact Factors", "targetElements": ["impactFactorDetails"] }
-      ]
-    },
-    {
-      "type": "ActionSet",
       "spacing": "Small",
-      "actions": [
-        { "type": "Action.ToggleVisibility", "title": "Toggle Incident Record", "targetElements": ["operationalContext", "incidentDescription", "watchAssessment"] }
-      ]
-    },
-    {
-      "type": "ActionSet",
-      "spacing": "Small",
-      "isVisible": "@{not(empty(triggerBody()?['completionNotes']?['demographics']))}",
-      "actions": [
-        { "type": "Action.ToggleVisibility", "title": "Toggle Demographics", "targetElements": ["demographicDetails"] }
-      ]
-    },
-    {
-      "type": "ActionSet",
-      "spacing": "Small",
-      "isVisible": "@{not(empty(if(empty(triggerBody()?['incidentSourceUrl']), triggerBody()?['completionNotes']?['links']?['incidentSourceUrl'], triggerBody()?['incidentSourceUrl'])))}",
-      "actions": [
+      "columns": [
         {
-          "type": "Action.OpenUrl",
-          "title": "Open Incident Source",
-          "url": "@{if(empty(triggerBody()?['incidentSourceUrl']), triggerBody()?['completionNotes']?['links']?['incidentSourceUrl'], triggerBody()?['incidentSourceUrl'])}"
+          "type": "Column",
+          "width": "auto",
+          "isVisible": "@{not(equals(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score']), null))}",
+          "items": [
+            { "type": "ActionSet", "spacing": "None", "actions": [
+              { "type": "Action.ToggleVisibility", "title": "Impact factors", "targetElements": ["impactFactorDetails"] }
+            ] }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+            { "type": "ActionSet", "spacing": "None", "actions": [
+              { "type": "Action.ToggleVisibility", "title": "Incident record", "targetElements": ["operationalContext", "incidentDescription", "watchAssessment"] }
+            ] }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "auto",
+          "isVisible": "@{not(empty(triggerBody()?['completionNotes']?['demographics']))}",
+          "items": [
+            { "type": "ActionSet", "spacing": "None", "actions": [
+              { "type": "Action.ToggleVisibility", "title": "Demographics", "targetElements": ["demographicDetails"] }
+            ] }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "auto",
+          "isVisible": "@{not(empty(if(empty(triggerBody()?['incidentSourceUrl']), triggerBody()?['completionNotes']?['links']?['incidentSourceUrl'], triggerBody()?['incidentSourceUrl'])))}",
+          "items": [
+            { "type": "ActionSet", "spacing": "None", "actions": [
+              {
+                "type": "Action.OpenUrl",
+                "title": "Incident source",
+                "url": "@{if(empty(triggerBody()?['incidentSourceUrl']), triggerBody()?['completionNotes']?['links']?['incidentSourceUrl'], triggerBody()?['incidentSourceUrl'])}"
+              }
+            ] }
+          ]
         }
       ]
     },

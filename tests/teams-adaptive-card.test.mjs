@@ -32,10 +32,12 @@ test('Teams card opens Mission Insights and only shows a valid incident source a
   assert.equal(card.actions[0].type,'Action.OpenUrl');
   assert.match(card.actions[0].url,/missionInsightsUrl/);
   assert.match(card.actions[0].url,/completionNotes/);
-  const sourceActions=actionSets.find(set=>set.actions?.some(action=>action.title==='Open Incident Source'));
+  const sourceActions=actionSets.find(set=>set.actions?.some(action=>action.title==='Incident source'));
   assert.ok(sourceActions);
-  assert.match(sourceActions.isVisible,/not\(empty/);
-  assert.match(sourceActions.isVisible,/incidentSourceUrl/);
+  const sourceColumn=card.body.flatMap(item=>item.type==='ColumnSet'?(item.columns||[]):[]).find(column=>column.items?.some(item=>item.actions?.some(action=>action.title==='Incident source')));
+  assert.ok(sourceColumn);
+  assert.match(sourceColumn.isVisible,/not\(empty/);
+  assert.match(sourceColumn.isVisible,/incidentSourceUrl/);
   assert.match(sourceActions.actions[0].url,/completionNotes/);
   assert.match(sourceActions.actions[0].url,/incidentSourceUrl/);
 });
@@ -56,8 +58,10 @@ test('Teams card shows retained demographics only when a snapshot exists',()=>{
   const container=card.body.find(block=>block.items?.includes(heading));
   assert.equal(container.id,'demographicDetails');
   assert.equal(container.isVisible,false);
-  const toggle=actionSets.find(set=>set.actions?.some(action=>action.title==='Toggle Demographics'));
-  assert.match(toggle.isVisible,/demographics/);
+  const toggle=actionSets.find(set=>set.actions?.some(action=>action.title==='Demographics'));
+  assert.ok(toggle);
+  const toggleColumn=card.body.flatMap(item=>item.type==='ColumnSet'?(item.columns||[]):[]).find(column=>column.items?.includes(toggle));
+  assert.match(toggleColumn.isVisible,/demographics/);
   assert.match(source,/Total population/);
   assert.match(source,/Daytime population/);
   assert.match(source,/householdsBelowPoverty/);
@@ -79,12 +83,16 @@ test('Teams card collapses supporting details for mobile review',()=>{
     assert.equal(block.isVisible,false,id);
   }
   const titles=actionSets.flatMap(set=>set.actions||[]).map(action=>action.title);
-  assert.ok(titles.includes('Toggle Impact Factors'));
-  const impactToggle=actionSets.find(set=>set.actions?.some(action=>action.title==='Toggle Impact Factors'));
-  assert.match(impactToggle.isVisible,/not\(equals\(coalesce/);
+  for(const title of ['Impact factors','Incident record','Demographics','Incident source'])assert.ok(titles.includes(title),title);
+  const controlRow=card.body.find(item=>item.type==='ColumnSet'&&item.columns?.some(column=>column.items?.some(item=>item.actions?.some(action=>action.title==='Impact factors'))));
+  assert.ok(controlRow);
+  assert.equal(controlRow.spacing,'Small');
+  assert.equal(controlRow.separator,true);
+  assert.ok(controlRow.columns.every(column=>column.width==='auto'));
+  assert.ok(controlRow.columns.every(column=>column.items?.every(item=>item.type==='ActionSet'&&item.spacing==='None')));
+  const impactColumn=controlRow.columns.find(column=>column.items?.some(item=>item.actions?.some(action=>action.title==='Impact factors')));
+  assert.match(impactColumn.isVisible,/not\(equals\(coalesce/);
   assert.doesNotMatch(source,/empty\(coalesce\(triggerBody\(\)\?\['impactScore'\]/);
-  assert.ok(titles.includes('Toggle Incident Record'));
-  assert.ok(titles.includes('Toggle Demographics'));
 });
 
 test('Teams card shows the 0 to 100 Mission Impact progress bar and factors',()=>{
