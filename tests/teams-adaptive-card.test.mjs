@@ -12,11 +12,12 @@ test('Teams Adaptive Card uses the Mission Insights amber warning accent for bra
   for(const text of branded)assert.equal(textBlocks.find(block=>block.text===text)?.color,'Warning',text);
   assert.doesNotMatch(source,/"color"\s*:\s*"Accent"/);
 });
-test('Teams card safely supports both structured and legacy completion notes',()=>{
-  assert.match(source,/startsWith\(trim\(string\(coalesce\(triggerBody\(\)\?\['completionNotes'\]/);
-  assert.match(source,/string\(triggerBody\(\)\?\['completionNotes'\]\)/);
-  assert.doesNotMatch(source,/json\(if\(empty\(triggerBody\(\)\?\['completionNotes'\]/);
-  assert.match(source,/triggerBody\(\)\?\['completionNotes'\]\), triggerBody\(\)\?\['sopUrl'\]/);
+test('Teams card reads the structured Workflow Manager context directly and stays below the Teams size limit',()=>{
+  assert.match(source,/triggerBody\(\)\?\['completionNotes'\]\?\['impact'\]/);
+  assert.match(source,/triggerBody\(\)\?\['completionNotes'\]\?\['demographics'\]/);
+  assert.match(source,/triggerBody\(\)\?\['completionNotes'\]\?\['executive'\]/);
+  assert.doesNotMatch(source,/json\(if\(startsWith\(trim\(string\(coalesce/);
+  assert.ok(Buffer.byteLength(source,'utf8')<24000,'Adaptive Card template must leave space below the Teams 28 KB message limit');
 });
 
 test('Teams card preserves semantic priority and decision colors',()=>{

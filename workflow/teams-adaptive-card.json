@@ -96,10 +96,10 @@
       "type": "Container",
       "separator": true,
       "spacing": "Medium",
-      "isVisible": "@{not(empty(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['executive']))}",
+      "isVisible": "@{not(empty(triggerBody()?['completionNotes']?['executive']))}",
       "items": [
         { "type": "TextBlock", "text": "SITUATION SUMMARY", "size": "Small", "weight": "Bolder", "color": "Warning" },
-        { "type": "TextBlock", "text": "@{coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['executive']?['summary'], 'No Watch Officer summary was supplied.')}", "wrap": true, "spacing": "Small" }
+        { "type": "TextBlock", "text": "@{coalesce(triggerBody()?['completionNotes']?['executive']?['summary'], 'No Watch Officer summary was supplied.')}", "wrap": true, "spacing": "Small" }
       ]
     },
     {
@@ -107,15 +107,15 @@
       "style": "emphasis",
       "separator": true,
       "spacing": "Medium",
-      "isVisible": "@{not(empty(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['executive']))}",
+      "isVisible": "@{not(empty(triggerBody()?['completionNotes']?['executive']))}",
       "items": [
         { "type": "TextBlock", "text": "EXECUTIVE ENGAGEMENT", "size": "Small", "weight": "Bolder", "color": "Warning" },
-        { "type": "TextBlock", "text": "@{coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['executive']?['engagement'], 'Executive Awareness')}", "size": "Large", "weight": "Bolder", "color": "@{if(equals(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['executive']?['engagement'], 'Executive Action Required'), 'Attention', if(equals(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['executive']?['engagement'], 'Executive Advisory'), 'Warning', 'Good'))}", "wrap": true },
+        { "type": "TextBlock", "text": "@{coalesce(triggerBody()?['completionNotes']?['executive']?['engagement'], 'Executive Awareness')}", "size": "Large", "weight": "Bolder", "color": "@{if(equals(triggerBody()?['completionNotes']?['executive']?['engagement'], 'Executive Action Required'), 'Attention', if(equals(triggerBody()?['completionNotes']?['executive']?['engagement'], 'Executive Advisory'), 'Warning', 'Good'))}", "wrap": true },
         { "type": "FactSet", "facts": [
-          { "title": "Leadership action", "value": "@{coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['executive']?['leadershipAction'], 'Not Yet Assessed')}" },
-          { "title": "Incident status", "value": "@{coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['executive']?['incidentStatus'], 'Active')}" },
-          { "title": "Reviewed by", "value": "@{coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['executive']?['reviewedBy'], triggerBody()?['requestedBy'], 'Unknown user')}" },
-          { "title": "Last reviewed", "value": "@{formatDateTime(coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['executive']?['reviewedAt'], utcNow()), 'g')}" }
+          { "title": "Leadership action", "value": "@{coalesce(triggerBody()?['completionNotes']?['executive']?['leadershipAction'], 'Not Yet Assessed')}" },
+          { "title": "Incident status", "value": "@{coalesce(triggerBody()?['completionNotes']?['executive']?['incidentStatus'], 'Active')}" },
+          { "title": "Reviewed by", "value": "@{coalesce(triggerBody()?['completionNotes']?['executive']?['reviewedBy'], triggerBody()?['requestedBy'], 'Unknown user')}" },
+          { "title": "Last reviewed", "value": "@{formatDateTime(coalesce(triggerBody()?['completionNotes']?['executive']?['reviewedAt'], utcNow()), 'g')}" }
         ] }
       ]
     },
@@ -123,15 +123,15 @@
       "type": "Container",
       "separator": true,
       "spacing": "Medium",
-      "isVisible": "@{not(empty(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['executive']))}",
+      "isVisible": "@{not(empty(triggerBody()?['completionNotes']?['executive']))}",
       "items": [
         { "type": "TextBlock", "text": "OPERATIONAL IMPACT", "size": "Small", "weight": "Bolder", "color": "Warning" },
         { "type": "FactSet", "facts": [
-          { "title": "Impact level", "value": "@{coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['executive']?['impact']?['level'], 'Not Yet Assessed')}" },
-          { "title": "Affected infrastructure", "value": "@{coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['executive']?['impact']?['infrastructure'], 'Not Yet Assessed')}" },
-          { "title": "Operational disruption", "value": "@{coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['executive']?['impact']?['disruption'], 'Not Yet Assessed')}" },
-          { "title": "Geographic scope", "value": "@{coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['executive']?['impact']?['scope'], 'Not Yet Assessed')}" },
-          { "title": "Potential consequences", "value": "@{coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['executive']?['impact']?['consequences'], 'Not Yet Assessed')}" }
+          { "title": "Impact level", "value": "@{coalesce(triggerBody()?['completionNotes']?['executive']?['impact']?['level'], 'Not Yet Assessed')}" },
+          { "title": "Affected infrastructure", "value": "@{coalesce(triggerBody()?['completionNotes']?['executive']?['impact']?['infrastructure'], 'Not Yet Assessed')}" },
+          { "title": "Operational disruption", "value": "@{coalesce(triggerBody()?['completionNotes']?['executive']?['impact']?['disruption'], 'Not Yet Assessed')}" },
+          { "title": "Geographic scope", "value": "@{coalesce(triggerBody()?['completionNotes']?['executive']?['impact']?['scope'], 'Not Yet Assessed')}" },
+          { "title": "Potential consequences", "value": "@{coalesce(triggerBody()?['completionNotes']?['executive']?['impact']?['consequences'], 'Not Yet Assessed')}" }
         ] }
       ]
     },
@@ -139,15 +139,15 @@
       "type": "Container",
       "separator": true,
       "spacing": "Medium",
-      "isVisible": "@{not(empty(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['executive']))}",
+      "isVisible": "@{not(empty(triggerBody()?['completionNotes']?['executive']))}",
       "items": [
         { "type": "TextBlock", "text": "RECOMMENDED ACTIONS", "size": "Small", "weight": "Bolder", "color": "Warning" },
         { "type": "TextBlock", "text": "Watch Center", "weight": "Bolder" },
-        { "type": "TextBlock", "text": "@{coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['executive']?['watchActions'], 'Not Yet Assessed')}", "wrap": true, "spacing": "Small" },
+        { "type": "TextBlock", "text": "@{coalesce(triggerBody()?['completionNotes']?['executive']?['watchActions'], 'Not Yet Assessed')}", "wrap": true, "spacing": "Small" },
         { "type": "TextBlock", "text": "Executive", "weight": "Bolder", "spacing": "Medium" },
-        { "type": "TextBlock", "text": "@{coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['executive']?['executiveActions'], 'Not Yet Assessed')}", "wrap": true, "spacing": "Small" },
-        { "type": "ActionSet", "isVisible": "@{not(empty(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['sop']?['url']))}", "actions": [
-          { "type": "Action.OpenUrl", "title": "Open Applicable SOP", "url": "@{json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['sop']?['url']}" }
+        { "type": "TextBlock", "text": "@{coalesce(triggerBody()?['completionNotes']?['executive']?['executiveActions'], 'Not Yet Assessed')}", "wrap": true, "spacing": "Small" },
+        { "type": "ActionSet", "isVisible": "@{not(empty(triggerBody()?['completionNotes']?['sop']?['url']))}", "actions": [
+          { "type": "Action.OpenUrl", "title": "Open Applicable SOP", "url": "@{triggerBody()?['completionNotes']?['sop']?['url']}" }
         ] }
       ]
     },
@@ -178,13 +178,13 @@
       "type": "Container",
       "separator": true,
       "spacing": "Medium",
-      "isVisible": "@{not(empty(coalesce(triggerBody()?['impactScore'], json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['impact']?['score'])))}",
+      "isVisible": "@{not(empty(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'])))}",
       "items": [
         { "type": "TextBlock", "text": "MISSION IMPACT SCORE", "size": "Small", "weight": "Bolder", "color": "Warning" },
-        { "type": "TextBlock", "text": "@{concat(string(coalesce(triggerBody()?['impactScore'], json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['impact']?['score'], 0)), ' / 100 · ', coalesce(triggerBody()?['impactBand'], json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['impact']?['band'], 'Unclassified'))}", "size": "Large", "weight": "Bolder", "color": "@{if(greaterOrEquals(int(coalesce(triggerBody()?['impactScore'], json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['impact']?['score'], 0)), 70), 'Attention', if(greaterOrEquals(int(coalesce(triggerBody()?['impactScore'], json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['impact']?['score'], 0)), 40), 'Warning', 'Good'))}", "wrap": true },
+        { "type": "TextBlock", "text": "@{concat(string(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'], 0)), ' / 100 · ', coalesce(triggerBody()?['impactBand'], triggerBody()?['completionNotes']?['impact']?['band'], 'Unclassified'))}", "size": "Large", "weight": "Bolder", "color": "@{if(greaterOrEquals(int(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'], 0)), 70), 'Attention', if(greaterOrEquals(int(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'], 0)), 40), 'Warning', 'Good'))}", "wrap": true },
         { "type": "ColumnSet", "spacing": "Small", "columns": [
           { "type": "Column", "width": "auto", "items": [{ "type": "TextBlock", "text": "0", "size": "Small", "isSubtle": true }] },
-          { "type": "Column", "width": "stretch", "items": [{ "type": "TextBlock", "text": "@{concat(substring('██████████', 0, div(int(coalesce(triggerBody()?['impactScore'], json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['impact']?['score'], 0)), 10)), substring('░░░░░░░░░░', 0, sub(10, div(int(coalesce(triggerBody()?['impactScore'], json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['impact']?['score'], 0)), 10))))}", "fontType": "Monospace", "size": "Medium", "horizontalAlignment": "Center", "wrap": false, "color": "@{if(greaterOrEquals(int(coalesce(triggerBody()?['impactScore'], json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['impact']?['score'], 0)), 70), 'Attention', if(greaterOrEquals(int(coalesce(triggerBody()?['impactScore'], json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['impact']?['score'], 0)), 40), 'Warning', 'Good'))}" }] },
+          { "type": "Column", "width": "stretch", "items": [{ "type": "TextBlock", "text": "@{concat(substring('██████████', 0, div(int(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'], 0)), 10)), substring('░░░░░░░░░░', 0, sub(10, div(int(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'], 0)), 10))))}", "fontType": "Monospace", "size": "Medium", "horizontalAlignment": "Center", "wrap": false, "color": "@{if(greaterOrEquals(int(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'], 0)), 70), 'Attention', if(greaterOrEquals(int(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'], 0)), 40), 'Warning', 'Good'))}" }] },
           { "type": "Column", "width": "auto", "items": [{ "type": "TextBlock", "text": "100", "size": "Small", "isSubtle": true, "horizontalAlignment": "Right" }] }
         ] }
       ]
@@ -197,8 +197,8 @@
       "spacing": "Small",
       "items": [
         { "type": "TextBlock", "text": "IMPACT FACTORS", "size": "Small", "weight": "Bolder", "color": "Warning" },
-        { "type": "TextBlock", "text": "@{concat('Priority baseline ', string(coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['impact']?['factors']?['hazardSeverity'], 0)), ' · Mission assets ', string(coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['impact']?['factors']?['criticalAssets'], 0)), ' · People ', string(coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['impact']?['factors']?['populationExposure'], 0)), ' · Footprint ', string(coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['impact']?['factors']?['geographicExposure'], 0)))}", "size": "Small", "isSubtle": true, "wrap": true },
-        { "type": "TextBlock", "text": "@{concat('Continuity ', string(coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['impact']?['factors']?['operationalDisruption'], 0)), ' · Direction ', string(coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['impact']?['factors']?['trend'], 0)), ' · Evidence ', string(coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['impact']?['factors']?['confidence'], 0)))}", "size": "Small", "isSubtle": true, "wrap": true }
+        { "type": "TextBlock", "text": "@{concat('Priority baseline ', string(coalesce(triggerBody()?['completionNotes']?['impact']?['factors']?['hazardSeverity'], 0)), ' · Mission assets ', string(coalesce(triggerBody()?['completionNotes']?['impact']?['factors']?['criticalAssets'], 0)), ' · People ', string(coalesce(triggerBody()?['completionNotes']?['impact']?['factors']?['populationExposure'], 0)), ' · Footprint ', string(coalesce(triggerBody()?['completionNotes']?['impact']?['factors']?['geographicExposure'], 0)))}", "size": "Small", "isSubtle": true, "wrap": true },
+        { "type": "TextBlock", "text": "@{concat('Continuity ', string(coalesce(triggerBody()?['completionNotes']?['impact']?['factors']?['operationalDisruption'], 0)), ' · Direction ', string(coalesce(triggerBody()?['completionNotes']?['impact']?['factors']?['trend'], 0)), ' · Evidence ', string(coalesce(triggerBody()?['completionNotes']?['impact']?['factors']?['confidence'], 0)))}", "size": "Small", "isSubtle": true, "wrap": true }
       ]
     },
     {
@@ -211,17 +211,17 @@
       "items": [
         { "type": "TextBlock", "text": "ARCGIS DEMOGRAPHIC SNAPSHOT", "size": "Small", "weight": "Bolder", "color": "Warning" },
         { "type": "FactSet", "facts": [
-          { "title": "Profile", "value": "@{coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['demographics']?['profile'], 'Emergency Information')}" },
-          { "title": "Study area", "value": "@{coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['demographics']?['studyArea'], 'Not specified')}" },
-          { "title": "Total population", "value": "@{formatNumber(int(coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['demographics']?['metrics']?['totalPopulation'], 0)), 'N0')}" },
-          { "title": "Daytime population", "value": "@{formatNumber(int(coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['demographics']?['metrics']?['daytimePopulation'], 0)), 'N0')}" },
-          { "title": "Households", "value": "@{formatNumber(int(coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['demographics']?['metrics']?['totalHouseholds'], 0)), 'N0')}" },
-          { "title": "Children / seniors", "value": "@{concat(formatNumber(int(coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['demographics']?['metrics']?['childPopulation'], 0)), 'N0'), ' / ', formatNumber(int(coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['demographics']?['metrics']?['seniorPopulation'], 0)), 'N0'))}" },
-          { "title": "Below poverty", "value": "@{formatNumber(int(coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['demographics']?['metrics']?['householdsBelowPoverty'], 0)), 'N0')}" },
-          { "title": "No internet", "value": "@{formatNumber(int(coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['demographics']?['metrics']?['noInternetAccess'], 0)), 'N0')}" },
-          { "title": "Disability", "value": "@{formatNumber(int(coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['demographics']?['metrics']?['householdsWithDisability'], 0)), 'N0')}" }
+          { "title": "Profile", "value": "@{coalesce(triggerBody()?['completionNotes']?['demographics']?['profile'], 'Emergency Information')}" },
+          { "title": "Study area", "value": "@{coalesce(triggerBody()?['completionNotes']?['demographics']?['studyArea'], 'Not specified')}" },
+          { "title": "Total population", "value": "@{formatNumber(int(coalesce(triggerBody()?['completionNotes']?['demographics']?['metrics']?['totalPopulation'], 0)), 'N0')}" },
+          { "title": "Daytime population", "value": "@{formatNumber(int(coalesce(triggerBody()?['completionNotes']?['demographics']?['metrics']?['daytimePopulation'], 0)), 'N0')}" },
+          { "title": "Households", "value": "@{formatNumber(int(coalesce(triggerBody()?['completionNotes']?['demographics']?['metrics']?['totalHouseholds'], 0)), 'N0')}" },
+          { "title": "Children / seniors", "value": "@{concat(formatNumber(int(coalesce(triggerBody()?['completionNotes']?['demographics']?['metrics']?['childPopulation'], 0)), 'N0'), ' / ', formatNumber(int(coalesce(triggerBody()?['completionNotes']?['demographics']?['metrics']?['seniorPopulation'], 0)), 'N0'))}" },
+          { "title": "Below poverty", "value": "@{formatNumber(int(coalesce(triggerBody()?['completionNotes']?['demographics']?['metrics']?['householdsBelowPoverty'], 0)), 'N0')}" },
+          { "title": "No internet", "value": "@{formatNumber(int(coalesce(triggerBody()?['completionNotes']?['demographics']?['metrics']?['noInternetAccess'], 0)), 'N0')}" },
+          { "title": "Disability", "value": "@{formatNumber(int(coalesce(triggerBody()?['completionNotes']?['demographics']?['metrics']?['householdsWithDisability'], 0)), 'N0')}" }
         ] },
-        { "type": "TextBlock", "text": "@{coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['demographics']?['source'], 'ArcGIS GeoEnrichment')}", "size": "Small", "isSubtle": true, "wrap": true }
+        { "type": "TextBlock", "text": "@{coalesce(triggerBody()?['completionNotes']?['demographics']?['source'], 'ArcGIS GeoEnrichment')}", "size": "Small", "isSubtle": true, "wrap": true }
       ]
     },
     {
@@ -247,16 +247,16 @@
         },
         {
           "type": "TextBlock",
-          "text": "@{concat('[', coalesce(triggerBody()?['sopTitle'], json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['sop']?['title'], 'Applicable SOP'), '](', if(empty(triggerBody()?['sopUrl']), if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['sop']?['url'], triggerBody()?['completionNotes']), triggerBody()?['sopUrl']), ')')}",
-          "isVisible": "@{not(empty(if(empty(triggerBody()?['sopUrl']), if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['sop']?['url'], triggerBody()?['completionNotes']), triggerBody()?['sopUrl'])))}",
+          "text": "@{concat('[', coalesce(triggerBody()?['sopTitle'], triggerBody()?['completionNotes']?['sop']?['title'], 'Applicable SOP'), '](', if(empty(triggerBody()?['sopUrl']), if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), triggerBody()?['completionNotes']?['sop']?['url'], triggerBody()?['completionNotes']), triggerBody()?['sopUrl']), ')')}",
+          "isVisible": "@{not(empty(if(empty(triggerBody()?['sopUrl']), if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), triggerBody()?['completionNotes']?['sop']?['url'], triggerBody()?['completionNotes']), triggerBody()?['sopUrl'])))}",
           "wrap": true,
           "spacing": "Small"
         },
         {
           "type": "ActionSet",
-          "isVisible": "@{not(empty(if(empty(triggerBody()?['sopUrl']), if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['sop']?['url'], triggerBody()?['completionNotes']), triggerBody()?['sopUrl'])))}",
+          "isVisible": "@{not(empty(if(empty(triggerBody()?['sopUrl']), if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), triggerBody()?['completionNotes']?['sop']?['url'], triggerBody()?['completionNotes']), triggerBody()?['sopUrl'])))}",
           "actions": [
-            { "type": "Action.OpenUrl", "title": "Open Applicable SOP", "url": "@{if(empty(triggerBody()?['sopUrl']), if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['sop']?['url'], triggerBody()?['completionNotes']), triggerBody()?['sopUrl'])}" }
+            { "type": "Action.OpenUrl", "title": "Open Applicable SOP", "url": "@{if(empty(triggerBody()?['sopUrl']), if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), triggerBody()?['completionNotes']?['sop']?['url'], triggerBody()?['completionNotes']), triggerBody()?['sopUrl'])}" }
           ]
         }
       ]
@@ -296,7 +296,7 @@
       "type": "ActionSet",
       "separator": true,
       "spacing": "Medium",
-      "isVisible": "@{not(empty(coalesce(triggerBody()?['impactScore'], json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['impact']?['score'])))}",
+      "isVisible": "@{not(empty(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'])))}",
       "actions": [
         { "type": "Action.ToggleVisibility", "title": "Toggle Impact Factors", "targetElements": ["impactFactorDetails"] }
       ]
@@ -311,7 +311,7 @@
     {
       "type": "ActionSet",
       "spacing": "Small",
-      "isVisible": "@{not(empty(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['demographics']))}",
+      "isVisible": "@{not(empty(triggerBody()?['completionNotes']?['demographics']))}",
       "actions": [
         { "type": "Action.ToggleVisibility", "title": "Toggle Demographics", "targetElements": ["demographicDetails"] }
       ]
@@ -319,12 +319,12 @@
     {
       "type": "ActionSet",
       "spacing": "Small",
-      "isVisible": "@{not(empty(if(empty(triggerBody()?['incidentSourceUrl']), json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['links']?['incidentSourceUrl'], triggerBody()?['incidentSourceUrl'])))}",
+      "isVisible": "@{not(empty(if(empty(triggerBody()?['incidentSourceUrl']), triggerBody()?['completionNotes']?['links']?['incidentSourceUrl'], triggerBody()?['incidentSourceUrl'])))}",
       "actions": [
         {
           "type": "Action.OpenUrl",
           "title": "Open Incident Source",
-          "url": "@{if(empty(triggerBody()?['incidentSourceUrl']), json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['links']?['incidentSourceUrl'], triggerBody()?['incidentSourceUrl'])}"
+          "url": "@{if(empty(triggerBody()?['incidentSourceUrl']), triggerBody()?['completionNotes']?['links']?['incidentSourceUrl'], triggerBody()?['incidentSourceUrl'])}"
         }
       ]
     },
@@ -345,7 +345,7 @@
     {
       "type": "Action.OpenUrl",
       "title": "Open in Mission Insights",
-      "url": "@{if(empty(triggerBody()?['missionInsightsUrl']), coalesce(json(if(startsWith(trim(string(coalesce(triggerBody()?['completionNotes'], ''))), '{'), string(triggerBody()?['completionNotes']), '{}'))?['links']?['missionInsightsUrl'], 'https://jonpedder.github.io/ca_security_ops/approval.html'), triggerBody()?['missionInsightsUrl'])}"
+      "url": "@{if(empty(triggerBody()?['missionInsightsUrl']), coalesce(triggerBody()?['completionNotes']?['links']?['missionInsightsUrl'], 'https://jonpedder.github.io/ca_security_ops/approval.html'), triggerBody()?['missionInsightsUrl'])}"
     }
   ]
 }
