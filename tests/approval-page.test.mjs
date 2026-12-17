@@ -277,7 +277,7 @@ test('approval decision includes Alert in Teams Channel with a No default', () =
   assert.match(approval, /jobTemplates\/'\+WFM_TEAMS_TEMPLATE\+'\/job/);
   assert.match(approval, /Teams Notification Queued/);
   assert.match(approval, /sop=matchedSopsForDetail\(detail\)\[0\]\|\|null/);
-  assert.match(approval, /missionInsightsUrl=location\.origin\+location\.pathname\+'\?job='\+encodeURIComponent\(job\.jobId\)/);
+  assert.match(approval, /missionInsightsUrl=window\.location\.origin\+window\.location\.pathname\+'\?job='\+encodeURIComponent\(job\.jobId\)/);
   assert.match(approval, /incidentSourceUrl=i\.incidentSourceUrl\|\|''/);
   assert.match(approval, /completionNotes=JSON\.stringify\(\{version:1,links:\{missionInsightsUrl,incidentSourceUrl\},sop:/);
   assert.match(approval, /demographics:demographics\?/);
