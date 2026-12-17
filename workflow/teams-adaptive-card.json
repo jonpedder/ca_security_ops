@@ -178,7 +178,7 @@
       "type": "Container",
       "separator": true,
       "spacing": "Medium",
-      "isVisible": "@{not(empty(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'])))}",
+      "isVisible": "@{not(equals(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score']), null))}",
       "items": [
         { "type": "TextBlock", "text": "MISSION IMPACT SCORE", "size": "Small", "weight": "Bolder", "color": "Warning" },
         { "type": "TextBlock", "text": "@{concat(string(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'], 0)), ' / 100 · ', coalesce(triggerBody()?['impactBand'], triggerBody()?['completionNotes']?['impact']?['band'], 'Unclassified'))}", "size": "Large", "weight": "Bolder", "color": "@{if(greaterOrEquals(int(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'], 0)), 70), 'Attention', if(greaterOrEquals(int(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'], 0)), 40), 'Warning', 'Good'))}", "wrap": true },
@@ -296,7 +296,7 @@
       "type": "ActionSet",
       "separator": true,
       "spacing": "Medium",
-      "isVisible": "@{not(empty(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'])))}",
+      "isVisible": "@{not(equals(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score']), null))}",
       "actions": [
         { "type": "Action.ToggleVisibility", "title": "Toggle Impact Factors", "targetElements": ["impactFactorDetails"] }
       ]
