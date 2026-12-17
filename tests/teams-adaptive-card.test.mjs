@@ -4,8 +4,8 @@ import fs from 'node:fs';
 const file=new URL('../workflow/teams-adaptive-card.json',import.meta.url);
 const source=fs.readFileSync(file,'utf8');
 const card=JSON.parse(source);
-const textBlocks=[],actionSets=[];
-const walk=value=>{if(Array.isArray(value))return value.forEach(walk);if(!value||typeof value!=='object')return;if(value.type==='TextBlock')textBlocks.push(value);if(value.type==='ActionSet')actionSets.push(value);Object.values(value).forEach(walk)};
+const textBlocks=[],actionSets=[],columnSets=[];
+const walk=value=>{if(Array.isArray(value))return value.forEach(walk);if(!value||typeof value!=='object')return;if(value.type==='TextBlock')textBlocks.push(value);if(value.type==='ActionSet')actionSets.push(value);if(value.type==='ColumnSet')columnSets.push(value);Object.values(value).forEach(walk)};
 walk(card);
 test('Teams Adaptive Card uses the Mission Insights amber warning accent for branded headings',()=>{
   const branded=['MISSION INSIGHTS','WATCH CENTER','INCIDENT DECISION NOTIFICATION','OPERATIONAL CONTEXT','INCIDENT DESCRIPTION','WATCH OFFICER ASSESSMENT','MISSION INSIGHTS · OPERATIONAL WORKFLOW RECORD'];
@@ -34,7 +34,7 @@ test('Teams card opens Mission Insights and only shows a valid incident source a
   assert.match(card.actions[0].url,/completionNotes/);
   const sourceActions=actionSets.find(set=>set.actions?.some(action=>action.title==='Incident source'));
   assert.ok(sourceActions);
-  const sourceColumn=card.body.flatMap(item=>item.type==='ColumnSet'?(item.columns||[]):[]).find(column=>column.items?.some(item=>item.actions?.some(action=>action.title==='Incident source')));
+  const sourceColumn=columnSets.flatMap(item=>item.columns||[]).find(column=>column.items?.some(item=>item.actions?.some(action=>action.title==='Incident source')));
   assert.ok(sourceColumn);
   assert.match(sourceColumn.isVisible,/not\(empty/);
   assert.match(sourceColumn.isVisible,/incidentSourceUrl/);
@@ -60,7 +60,7 @@ test('Teams card shows retained demographics only when a snapshot exists',()=>{
   assert.equal(container.isVisible,false);
   const toggle=actionSets.find(set=>set.actions?.some(action=>action.title==='Demographics'));
   assert.ok(toggle);
-  const toggleColumn=card.body.flatMap(item=>item.type==='ColumnSet'?(item.columns||[]):[]).find(column=>column.items?.includes(toggle));
+  const toggleColumn=columnSets.flatMap(item=>item.columns||[]).find(column=>column.items?.includes(toggle));
   assert.match(toggleColumn.isVisible,/demographics/);
   assert.match(source,/Total population/);
   assert.match(source,/Daytime population/);
@@ -82,14 +82,22 @@ test('Teams card collapses supporting details for mobile review',()=>{
     assert.ok(block,'root-level '+id);
     assert.equal(block.isVisible,false,id);
   }
+  assert.equal(card.version,'1.5');
   const titles=actionSets.flatMap(set=>set.actions||[]).map(action=>action.title);
-  for(const title of ['Impact factors','Incident record','Demographics','Incident source'])assert.ok(titles.includes(title),title);
-  const controlRow=card.body.find(item=>item.type==='ColumnSet'&&item.columns?.some(column=>column.items?.some(item=>item.actions?.some(action=>action.title==='Impact factors'))));
+  for(const title of ['More controls','Impact factors','Incident record','Demographics','Incident source'])assert.ok(titles.includes(title),title);
+  const controlsContainer=card.body.find(item=>item.id==='controlRow');
+  assert.ok(controlsContainer);
+  assert.equal(controlsContainer.isVisible,false);
+  const moreControls=actionSets.flatMap(set=>set.actions||[]).find(action=>action.title==='More controls');
+  assert.deepEqual(moreControls.targetElements,['controlRow']);
+  assert.match(moreControls.tooltip,/Show or hide/);
+  const controlRow=columnSets.find(item=>item.columns?.some(column=>column.items?.some(item=>item.actions?.some(action=>action.title==='Impact factors'))));
   assert.ok(controlRow);
   assert.equal(controlRow.spacing,'Small');
-  assert.equal(controlRow.separator,true);
-  assert.ok(controlRow.columns.every(column=>column.width==='auto'));
+  assert.ok(controlRow.columns.every(column=>column.width==='stretch'));
   assert.ok(controlRow.columns.every(column=>column.items?.every(item=>item.type==='ActionSet'&&item.spacing==='None')));
+  const compactActions=actionSets.flatMap(set=>set.actions||[]).filter(action=>['Impact factors','Incident record','Demographics','Incident source'].includes(action.title));
+  assert.ok(compactActions.every(action=>action.tooltip));
   const impactColumn=controlRow.columns.find(column=>column.items?.some(item=>item.actions?.some(action=>action.title==='Impact factors')));
   assert.match(impactColumn.isVisible,/not\(equals\(coalesce/);
   assert.doesNotMatch(source,/empty\(coalesce\(triggerBody\(\)\?\['impactScore'\]/);
@@ -100,8 +108,9 @@ test('Teams card shows the 0 to 100 Mission Impact progress bar and factors',()=
   assert.ok(textBlocks.find(block=>block.text==='0'));
   assert.ok(textBlocks.find(block=>block.text==='100'));
   assert.doesNotMatch(source,/repeat\(/);
-  assert.match(source,/substring\('██████████'/);
-  assert.match(source,/substring\('░░░░░░░░░░'/);
+  assert.match(source,/substring\('■■■■■■■■■■■■■■■■■■■■'/);
+  assert.match(source,/substring\('□□□□□□□□□□□□□□□□□□□□'/);
+  assert.match(source,/div\(add\(int\(coalesce.*4\), 5\)/);
   assert.match(source,/impactScore/);
   for(const factor of ['hazardSeverity','criticalAssets','populationExposure','geographicExposure','operationalDisruption','trend','confidence'])assert.match(source,new RegExp(factor));
 });

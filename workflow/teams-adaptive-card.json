@@ -1,7 +1,7 @@
 {
   "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
   "type": "AdaptiveCard",
-  "version": "1.4",
+  "version": "1.5",
   "msteams": { "width": "Full" },
   "speak": "Mission Insights Watch Center notification for @{coalesce(triggerBody()?['incidentName'], 'a Watch Center incident')}. Priority is @{coalesce(triggerBody()?['priority'], 'not specified')} and the decision is @{coalesce(triggerBody()?['decision'], 'pending')}.",
   "body": [
@@ -184,7 +184,7 @@
         { "type": "TextBlock", "text": "@{concat(string(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'], 0)), ' / 100 · ', coalesce(triggerBody()?['impactBand'], triggerBody()?['completionNotes']?['impact']?['band'], 'Unclassified'))}", "size": "Large", "weight": "Bolder", "color": "@{if(greaterOrEquals(int(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'], 0)), 70), 'Attention', if(greaterOrEquals(int(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'], 0)), 40), 'Warning', 'Good'))}", "wrap": true },
         { "type": "ColumnSet", "spacing": "Small", "columns": [
           { "type": "Column", "width": "auto", "items": [{ "type": "TextBlock", "text": "0", "size": "Small", "isSubtle": true }] },
-          { "type": "Column", "width": "stretch", "items": [{ "type": "TextBlock", "text": "@{concat(substring('██████████', 0, div(int(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'], 0)), 10)), substring('░░░░░░░░░░', 0, sub(10, div(int(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'], 0)), 10))))}", "fontType": "Monospace", "size": "Medium", "horizontalAlignment": "Center", "wrap": false, "color": "@{if(greaterOrEquals(int(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'], 0)), 70), 'Attention', if(greaterOrEquals(int(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'], 0)), 40), 'Warning', 'Good'))}" }] },
+          { "type": "Column", "width": "stretch", "items": [{ "type": "TextBlock", "text": "@{concat(substring('■■■■■■■■■■■■■■■■■■■■', 0, div(add(int(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'], 0)), 4), 5)), substring('□□□□□□□□□□□□□□□□□□□□', 0, sub(20, div(add(int(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'], 0)), 4), 5))))}", "fontType": "Monospace", "size": "Medium", "horizontalAlignment": "Center", "wrap": false, "color": "@{if(greaterOrEquals(int(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'], 0)), 70), 'Attention', if(greaterOrEquals(int(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score'], 0)), 40), 'Warning', 'Good'))}" }] },
           { "type": "Column", "width": "auto", "items": [{ "type": "TextBlock", "text": "100", "size": "Small", "isSubtle": true, "horizontalAlignment": "Right" }] }
         ] }
       ]
@@ -293,51 +293,72 @@
       ]
     },
     {
-      "type": "ColumnSet",
+      "type": "ActionSet",
       "separator": true,
       "spacing": "Small",
-      "columns": [
+      "actions": [
+        {
+          "type": "Action.ToggleVisibility",
+          "title": "More controls",
+          "tooltip": "Show or hide impact, incident-record, demographic, and source controls.",
+          "targetElements": ["controlRow"]
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "id": "controlRow",
+      "isVisible": false,
+      "spacing": "None",
+      "items": [
+        {
+          "type": "ColumnSet",
+          "spacing": "Small",
+          "columns": [
         {
           "type": "Column",
-          "width": "auto",
+          "width": "stretch",
           "isVisible": "@{not(equals(coalesce(triggerBody()?['impactScore'], triggerBody()?['completionNotes']?['impact']?['score']), null))}",
           "items": [
             { "type": "ActionSet", "spacing": "None", "actions": [
-              { "type": "Action.ToggleVisibility", "title": "Impact factors", "targetElements": ["impactFactorDetails"] }
+              { "type": "Action.ToggleVisibility", "title": "Impact factors", "tooltip": "Show or hide the Mission Impact factor breakdown.", "targetElements": ["impactFactorDetails"] }
             ] }
           ]
         },
         {
           "type": "Column",
-          "width": "auto",
+          "width": "stretch",
           "items": [
             { "type": "ActionSet", "spacing": "None", "actions": [
-              { "type": "Action.ToggleVisibility", "title": "Incident record", "targetElements": ["operationalContext", "incidentDescription", "watchAssessment"] }
+              { "type": "Action.ToggleVisibility", "title": "Incident record", "tooltip": "Show or hide operational context, incident description, and Watch Officer assessment.", "targetElements": ["operationalContext", "incidentDescription", "watchAssessment"] }
             ] }
           ]
         },
         {
           "type": "Column",
-          "width": "auto",
+          "width": "stretch",
           "isVisible": "@{not(empty(triggerBody()?['completionNotes']?['demographics']))}",
           "items": [
             { "type": "ActionSet", "spacing": "None", "actions": [
-              { "type": "Action.ToggleVisibility", "title": "Demographics", "targetElements": ["demographicDetails"] }
+              { "type": "Action.ToggleVisibility", "title": "Demographics", "tooltip": "Show or hide the retained ArcGIS demographic snapshot.", "targetElements": ["demographicDetails"] }
             ] }
           ]
         },
         {
           "type": "Column",
-          "width": "auto",
+          "width": "stretch",
           "isVisible": "@{not(empty(if(empty(triggerBody()?['incidentSourceUrl']), triggerBody()?['completionNotes']?['links']?['incidentSourceUrl'], triggerBody()?['incidentSourceUrl'])))}",
           "items": [
             { "type": "ActionSet", "spacing": "None", "actions": [
               {
                 "type": "Action.OpenUrl",
                 "title": "Incident source",
+                "tooltip": "Open the original incident source in a browser.",
                 "url": "@{if(empty(triggerBody()?['incidentSourceUrl']), triggerBody()?['completionNotes']?['links']?['incidentSourceUrl'], triggerBody()?['incidentSourceUrl'])}"
               }
             ] }
+          ]
+        }
           ]
         }
       ]
