@@ -210,7 +210,13 @@ test('approval optionally records a transparent demo impact assessment', () => {
   assert.match(approval, /Optional demo inputs left blank contribute 0 points/);
   assert.doesNotMatch(approval, /if\(!assessment\.complete\)/);
   assert.doesNotMatch(approval, /id="impactAssets" class="control" required/);
-  assert.match(approval, /'IMPACT_JSON:'\+JSON\.stringify/);
+  assert.match(approval, /'IMPACT_JSON:'\+JSON\.stringify\(impactRecord\)/);
+  assert.match(approval, /'EXECUTIVE_JSON:'\+JSON\.stringify\(executive\)/);
+  assert.match(approval, /function latestExecutive\(detail\)/);
+  assert.match(approval, /previousExecutive=latestExecutive\(detail\)\|\|previousImpact\?\.executive\|\|null/);
+  assert.match(approval, /note:cardText\(note,600\)/);
+  assert.match(approval, /for\(const comment of comments\)await wf\('jobs\/'\+job\.jobId\+'\/comments'/);
+  assert.doesNotMatch(approval, /Promise\.all\(comments\.map/);
   assert.match(approval, /function impactHistoryNote\(p=\{\}\)/);
   assert.match(approval, /Mission asset relevance/);
   assert.match(approval, /Demographics:/);
