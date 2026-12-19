@@ -46,4 +46,10 @@ Teams labels can vary by version and tenant. Follow your organization's app poli
 - Hosted code changes may appear without a new Teams ZIP; manifest or app-configuration changes require the organization's app-update process. Review the package version and existing installations before updating or removing them.
 - If rollout fails, follow the approved rollback plan for the prior production commit and Teams package. Changes to a shared ArcGIS OAuth registration require separate approval.
 
+## Verified rollout
+
+On December 19, 2026, the app owner confirmed standalone Operations and Approval loading. In Teams desktop and browser, the owner confirmed personal-app and standard-channel Operations and Approval loading, and that personal-app and standard-channel sign-out returned to the authentication gate. Channel-tab refresh either loaded the app or offered sign-in again.
+
+Private and shared channels, external-member access, standalone sign-out and refresh, and production write/notification actions were not tested. No silent sign-in or session-persistence guarantee is implied.
+
 Microsoft references: [upload a custom app](https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/apps-upload) and [custom app policies](https://learn.microsoft.com/en-us/microsoftteams/teams-custom-app-policies-and-settings).
