@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.25/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.25",
+  "version": "1.0.0",
+  "id": "e9a39147-0fae-4e95-a448-8c1d318a0998",
+  "developer": {
+    "name": "Jon Pedder",
+    "websiteUrl": "https://jonpedder.github.io/ca_security_ops/",
+    "privacyUrl": "https://jonpedder.github.io/ca_security_ops/teams-privacy.html",
+    "termsOfUseUrl": "https://jonpedder.github.io/ca_security_ops/teams-terms.html"
+  },
+  "name": {
+    "short": "Mission Insights",
+    "full": "Mission Insights for Teams"
+  },
+  "description": {
+    "short": "Access Mission Insights in Microsoft Teams.",
+    "full": "View and manage Mission Insights operational information using your authorized ArcGIS account. Available actions depend on your service permissions."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#003B5C",
+  "staticTabs": [
+    {
+      "entityId": "mission-insights",
+      "name": "Mission Insights",
+      "contentUrl": "https://jonpedder.github.io/ca_security_ops/index.html",
+      "websiteUrl": "https://jonpedder.github.io/ca_security_ops/index.html",
+      "scopes": ["personal"]
+    }
+  ],
+  "configurableTabs": [
+    {
+      "configurationUrl": "https://jonpedder.github.io/ca_security_ops/teams-config.html",
+      "canUpdateConfiguration": false,
+      "scopes": ["team"]
+    }
+  ],
+  "validDomains": ["jonpedder.github.io", "publicsafety.maps.arcgis.com"],
+  "supportsChannelFeatures": "tier1"
+}
