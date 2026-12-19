@@ -135,7 +135,7 @@ test("Teams credential verification supplies the authenticated username and dest
 test("both application pages initialize Teams while retaining standalone sign-in", async () => {
   for (const name of ["index.html", "approval.html"]) {
     const text = await readFile(new URL(`../${name}`, import.meta.url), "utf8");
-    assert.match(text, /initializeTeams\(\)\.then/);
+    assert.match(text, /isHostedPage\(\)\?Promise\.resolve\(false\):initializeTeams\(\)/);
     assert.match(text, /teamsMode\?await signInToTeams\(IdentityManager\)/);
     assert.match(text, /await IdentityManager\.getCredential\(PORTAL\+'\/sharing'\)/);
     assert.doesNotMatch(text, /assertReadOnlyWorkflowRequest|TEST · READ ONLY/);
@@ -166,6 +166,6 @@ test("operational screens remain gated until authentication succeeds", async () 
 test("channel configuration points to the production application", async () => {
   const text = await readFile(new URL("../teams-config.html", import.meta.url), "utf8");
   assert.match(text, /pages\.config\.registerOnSaveHandler/);
-  assert.match(text, /contentUrl: "https:\/\/jonpedder\.github\.io\/ca_security_ops\/index\.html"/);
+  assert.match(text, /contentUrl: "https:\/\/jonpedder\.github\.io\/ca_security_ops\/teams-host\.html"/);
   assert.doesNotMatch(text, /mission-insights-teams-test/);
 });

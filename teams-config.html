@@ -24,7 +24,7 @@
             await microsoftTeams.pages.config.setConfig({
               entityId: "mission-insights",
               suggestedDisplayName: "Mission Insights",
-              contentUrl: "https://jonpedder.github.io/ca_security_ops/index.html",
+              contentUrl: "https://jonpedder.github.io/ca_security_ops/teams-host.html",
               websiteUrl: "https://jonpedder.github.io/ca_security_ops/index.html"
             });
             event.notifySuccess();
@@ -34,7 +34,7 @@
           }
         });
         await microsoftTeams.pages.config.setValidityState(true);
-        status.textContent = "Select Save to add the test tab.";
+        status.textContent = "Select Save to add the tab.";
       } catch {
         status.textContent = "Could not initialize Teams. Open this page from Teams to configure the tab.";
       }

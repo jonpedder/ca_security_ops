@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.25/MicrosoftTeams.schema.json",
   "manifestVersion": "1.25",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "id": "e9a39147-0fae-4e95-a448-8c1d318a0998",
   "developer": {
     "name": "Jon Pedder",
@@ -26,7 +26,7 @@
     {
       "entityId": "mission-insights",
       "name": "Mission Insights",
-      "contentUrl": "https://jonpedder.github.io/ca_security_ops/index.html",
+      "contentUrl": "https://jonpedder.github.io/ca_security_ops/teams-host.html",
       "websiteUrl": "https://jonpedder.github.io/ca_security_ops/index.html",
       "scopes": ["personal"]
     }
