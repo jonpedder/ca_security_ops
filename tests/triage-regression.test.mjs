@@ -73,6 +73,18 @@ test('incident list uses the configured default time filter', () => {
   assert.match(html, /\$\('timeFilter'\)\.value=String\(state\.hours\)/);
 });
 
+test('Operations applies the incident time range before the map starts drawing', () => {
+  const init = html.slice(html.indexOf('async function init()'), html.indexOf('async function loadAlerts('));
+  assert.ok(init.indexOf('layer.definitionExpression=where') < init.indexOf('view=new MapView'));
+  assert.match(init, /baseAlertDefinitionExpression=layer\.definitionExpression\|\|''/);
+  assert.match(html, /function alertWhere\(hours\).*baseAlertDefinitionExpression/);
+  assert.doesNotMatch(init, /map\.loadAll\(\)/);
+  assert.ok(init.indexOf('await layer.load()') < init.indexOf('layer.definitionExpression=where'));
+  assert.match(init, /Promise\.all\(\[loadAlerts\(false,where\)[^\]]*,layerViewReady\]\)/);
+  assert.match(html, /queryFeatures\(\{where,outFields:alertFeatureFields,returnGeometry:true/);
+  assert.doesNotMatch(html, /const result=await layer\.queryFeatures\(\{where,outFields:\['\*'\]/);
+});
+
 test('multi-select filters can collapse to preserve incident list space', () => {
   assert.match(html, /<details class="filter-details" id="advancedFilters"><summary><span>Severity, category, and source filters<\/span><strong id="filterSummary">None active<\/strong><\/summary>/);
   assert.match(html, /<select id="severityFilter"[^>]+multiple/);
@@ -210,7 +222,7 @@ test('triage audits user impact changes alongside priority, status, and notes', 
 });
 
 test('alert refresh never creates Workflow Manager jobs', () => {
-  const loadAlerts = html.match(/async function loadAlerts\(force=false\)\{[\s\S]*?function updateCountdown/)?.[0] || '';
+  const loadAlerts = html.match(/async function loadAlerts\([\s\S]*?\)\{[\s\S]*?function updateCountdown/)?.[0] || '';
   assert.ok(loadAlerts, 'loadAlerts function should be present');
   assert.doesNotMatch(loadAlerts, /jobTemplates|createSubmittedTriage|queueSubmittedIncidents/);
 });

@@ -41,11 +41,22 @@ Teams labels can vary by version and tenant. Follow your organization's app poli
 
 - Test the personal app and a new standard channel tab in both Teams desktop and Teams browser. Verify sign-in, expected operational data, Operations, Approval and Settings navigation, sign-out, and refresh. A separate tab can require its own first sign-in.
 - The Teams host keeps its credential in memory while its child pages navigate. Operations, Approval, and Settings show the sign-in screen and block application interaction until authentication succeeds. Operational data loads after sign-in; service-side permissions remain the authorization boundary. Shared GitHub Pages paths are not a security isolation boundary.
-- Test standalone browser sign-in, navigation, sign-out, and refresh separately. Do not assume session persistence or silent renewal.
+- In Teams, the host asks ArcGIS for a 12-hour refresh token and keeps it, with the ArcGIS SDK identity state, in this origin's `localStorage` (`mission-insights-teams-arcgis-refresh-v1` and `mission-insights-teams-identity-v1`). The host renews the 30-minute access token before expiry and again when the tab becomes visible or Teams resumes it, so users sign in about once every 12 hours. Signing out removes both keys and revokes the refresh token. ArcGIS refusing renewal returns the sign-in screen; a network failure keeps the session and retries after 60 seconds. Teams desktop may also keep the tab suspended for about 30 minutes. Because the GitHub Pages origin is shared, any page on `jonpedder.github.io` could read these keys; accept that risk or move to a dedicated origin.
+- Long-idle check after any change: sign in, leave the tab for more than 45 minutes in another Teams area, then return. The app should restore without a sign-in prompt in both Teams desktop and Teams browser.
+- Script imports carry `?v=` version strings because GitHub Pages lets browsers cache files for 10 minutes. Bump the version on every changed file and on every file that imports it.
+- Test standalone browser sign-in, navigation, sign-out, and refresh separately. Standalone pages do not use the Teams refresh token.
 - Use an account and data appropriate for testing. Avoid workflow changes, notifications, and credit-consuming tools unless explicitly approved. Test write behavior only under a separately approved operational plan.
 - Record pass, fail, and untested cases without passwords, codes, tokens, full authorization URLs, or sensitive operational details. If a token is exposed, stop and follow the organization's incident procedure.
 - Hosted code changes may appear without a new Teams ZIP; manifest or app-configuration changes require the organization's app-update process. Review the package version and existing installations before updating or removing them.
 - If rollout fails, follow the approved rollback plan for the prior production commit and Teams package. Changes to a shared ArcGIS OAuth registration require separate approval.
+
+## Session renewal
+
+Ported on December 23, 2026 from the Mission Insights test app, where the
+long-idle tab-switch test passed in Teams browser (8:36 to 9:25) and Teams
+desktop (9:28 to about 10:34). Production results are recorded here once
+tested. A full Teams restart, refresh-token expiry after 12 hours, and
+private/shared channels remain untested.
 
 ## Persistent-host test results
 
